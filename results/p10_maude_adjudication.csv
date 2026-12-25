@@ -1,0 +1,248 @@
+maude_idx,mdr_report_key,product_code,brand_name,date_received,year,event_type,rule_engine_a,rule_engine_b
+1,11060445,PLS,PD-L1 IHC 28-8 PHARMDX,2020-12-22,2020,Malfunction,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+2,11205737,OWD,COBAS EGFR TEST V2,2021-01-20,2021,Malfunction,False_Positive_Result,False_Positive_Result
+3,11309450,OWD,COBAS EGFR TEST V2,2021-02-10,2021,Malfunction,False_Positive_Result,False_Positive_Result
+4,11327741,OWD,COBAS EGFR TEST V2,2021-02-15,2021,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+5,11329731,OWD,COBAS EGFR TEST V2,2021-02-15,2021,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+6,11449029,PLS,PD-L1 IHC 22C3 PHARMDX,2021-03-09,2021,Malfunction,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+7,11495844,PLS,PD-L1 IHC 22C3 PHARMDX,2021-03-16,2021,Malfunction,False_Negative_Result,False_Negative_Result
+8,11737554,PQP,NODIFY XL2 TEST,2021-04-27,2021,Injury,Non_CDx_or_Query_Noise,Non_CDx_or_Query_Noise
+9,12105534,PLS,"MONOCLONAL MOUSE ANTI-HUMAN PD-L1, CLONE",2021-07-02,2021,Malfunction,False_Negative_Result,False_Negative_Result
+10,12122969,OWD,COBAS EGFR MUTATION TEST V2,2021-07-06,2021,Malfunction,False_Positive_Result,False_Positive_Result
+11,12125003,OWD,COBAS EGFR MUTATION TEST V2,2021-07-06,2021,Malfunction,False_Positive_Result,False_Positive_Result
+12,12125022,OWD,COBAS EGFR MUTATION TEST V2,2021-07-06,2021,Malfunction,False_Positive_Result,False_Positive_Result
+13,12125078,OWD,COBAS EGFR MUTATION TEST V2,2021-07-06,2021,Malfunction,False_Positive_Result,False_Positive_Result
+14,12125080,OWD,COBAS EGFR MUTATION TEST V2,2021-07-06,2021,Malfunction,False_Positive_Result,False_Positive_Result
+15,12125082,OWD,COBAS EGFR MUTATION TEST V2,2021-07-06,2021,Malfunction,False_Positive_Result,False_Positive_Result
+16,12125083,OWD,COBAS EGFR MUTATION TEST V2,2021-07-06,2021,Malfunction,False_Positive_Result,False_Positive_Result
+17,12125148,OWD,COBAS EGFR MUTATION TEST V2,2021-07-06,2021,Malfunction,False_Positive_Result,False_Positive_Result
+18,12125149,OWD,COBAS EGFR MUTATION TEST V2,2021-07-06,2021,Malfunction,False_Positive_Result,False_Positive_Result
+19,12125152,OWD,COBAS EGFR MUTATION TEST V2,2021-07-06,2021,Malfunction,False_Positive_Result,False_Positive_Result
+20,12173269,OWD,COBAS EGFR MUTATION TEST V2,2021-07-15,2021,Malfunction,False_Positive_Result,False_Positive_Result
+21,12173581,OWD,COBAS EGFR MUTATION TEST V2,2021-07-15,2021,Malfunction,False_Positive_Result,False_Positive_Result
+22,12224424,OWD,COBAS EGFR MUTATION TEST V2,2021-07-26,2021,Malfunction,False_Positive_Result,False_Positive_Result
+23,12224426,OWD,COBAS EGFR MUTATION TEST V2,2021-07-26,2021,Malfunction,False_Positive_Result,False_Positive_Result
+24,12249459,OWD,COBAS EGFR MUTATION TEST V2,2021-07-29,2021,Malfunction,False_Positive_Result,False_Positive_Result
+25,12249492,OWD,COBAS EGFR MUTATION TEST V2,2021-07-29,2021,Malfunction,False_Positive_Result,False_Positive_Result
+26,12249577,OWD,COBAS EGFR MUTATION TEST V2,2021-07-29,2021,Malfunction,False_Positive_Result,False_Positive_Result
+27,12280137,OWD,COBAS EGFR MUTATION TEST V2,2021-08-05,2021,Malfunction,False_Positive_Result,False_Positive_Result
+28,12291809,OWD,COBAS EGFR MUTATION TEST V2,2021-08-06,2021,Malfunction,False_Positive_Result,False_Positive_Result
+29,12333422,OWD,COBAS EGFR MUTATION TEST V2,2021-08-17,2021,Malfunction,False_Positive_Result,False_Positive_Result
+30,12333659,OWD,COBAS EGFR MUTATION TEST V2,2021-08-17,2021,Malfunction,False_Positive_Result,False_Positive_Result
+31,12409618,OWD,COBAS EGFR MUTATION TEST V2,2021-09-01,2021,Malfunction,False_Positive_Result,False_Positive_Result
+32,12410330,OWD,COBAS EGFR MUTATION TEST V2,2021-09-01,2021,Malfunction,False_Positive_Result,False_Positive_Result
+33,12442934,MVC,HERCEPTEST FOR AUTOMATED LINK PLATFORMS,2021-09-08,2021,Injury,Reagent_Instrument_Other,Reagent_Instrument_Other
+34,12449299,OWD,COBAS EGFR MUTATION TEST V2,2021-09-09,2021,Malfunction,False_Positive_Result,False_Positive_Result
+35,12460764,OWD,COBAS EGFR MUTATION TEST V2,2021-09-13,2021,Malfunction,False_Positive_Result,False_Positive_Result
+36,12460894,OWD,COBAS EGFR MUTATION TEST V2,2021-09-13,2021,Malfunction,False_Positive_Result,False_Positive_Result
+37,12478850,OWD,COBAS EGFR MUTATION TEST V2,2021-09-15,2021,Malfunction,False_Positive_Result,False_Positive_Result
+38,12507236,OWD,COBAS EGFR MUTATION TEST V2,2021-09-21,2021,Malfunction,False_Positive_Result,False_Positive_Result
+39,12507436,OWD,COBAS EGFR MUTATION TEST V2,2021-09-21,2021,Malfunction,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+40,12507598,OWD,COBAS EGFR MUTATION TEST V2,2021-09-21,2021,Malfunction,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+41,12510058,OWD,COBAS EGFR MUTATION TEST V2,2021-09-21,2021,Malfunction,False_Positive_Result,False_Positive_Result
+42,12510060,OWD,COBAS EGFR MUTATION TEST V2,2021-09-21,2021,Malfunction,False_Positive_Result,False_Positive_Result
+43,12510128,OWD,COBAS EGFR MUTATION TEST V2,2021-09-21,2021,Malfunction,False_Positive_Result,False_Positive_Result
+44,12510131,OWD,COBAS EGFR MUTATION TEST V2,2021-09-21,2021,Malfunction,False_Positive_Result,False_Positive_Result
+45,12550887,OWD,COBAS EGFR MUTATION TEST V2,2021-09-29,2021,Malfunction,False_Positive_Result,False_Positive_Result
+46,12551257,OWD,COBAS EGFR MUTATION TEST V2,2021-09-29,2021,Malfunction,False_Positive_Result,False_Positive_Result
+47,12595028,OWD,COBAS EGFR MUTATION TEST V2,2021-10-07,2021,Malfunction,False_Positive_Result,False_Positive_Result
+48,12632851,OWD,COBAS EGFR MUTATION TEST V2,2021-10-14,2021,Malfunction,False_Positive_Result,False_Positive_Result
+49,12664452,OWD,COBAS EGFR MUTATION TEST V2,2021-10-20,2021,Malfunction,False_Positive_Result,False_Positive_Result
+50,12724503,MVC,PATHWAY HER2 (4B5),2021-10-29,2021,Injury,False_Negative_Result,False_Negative_Result
+51,12737788,OWD,COBAS EGFR MUTATION TEST V2,2021-11-02,2021,Malfunction,False_Negative_Result,False_Negative_Result
+52,12749718,OWD,COBAS EGFR MUTATION TEST V2,2021-11-03,2021,Malfunction,False_Positive_Result,False_Positive_Result
+53,12796701,OWD,COBAS® EGFR MUTATION TEST V2,2021-11-11,2021,Malfunction,False_Positive_Result,False_Positive_Result
+54,12814845,OWD,COBAS® EGFR MUTATION TEST V2,2021-11-15,2021,Malfunction,False_Positive_Result,False_Positive_Result
+55,12822305,OWD,COBAS® EGFR MUTATION TEST V2,2021-11-16,2021,Malfunction,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+56,12823638,OWD,COBAS® EGFR MUTATION TEST V2,2021-11-16,2021,Malfunction,False_Positive_Result,False_Positive_Result
+57,12823675,OWD,COBAS® EGFR MUTATION TEST V2,2021-11-16,2021,Malfunction,False_Positive_Result,False_Positive_Result
+58,12838120,OWD,COBAS® EGFR MUTATION TEST V2,2021-11-18,2021,Malfunction,False_Positive_Result,False_Positive_Result
+59,12851559,OWD,COBAS® EGFR MUTATION TEST V2,2021-11-22,2021,Malfunction,False_Positive_Result,False_Positive_Result
+60,12913441,OWD,COBAS® EGFR MUTATION TEST V2,2021-12-01,2021,Malfunction,False_Positive_Result,False_Positive_Result
+61,12921796,OWD,COBAS® EGFR MUTATION TEST V2,2021-12-02,2021,Malfunction,False_Positive_Result,False_Positive_Result
+62,13030258,OWD,COBAS® EGFR MUTATION TEST V2,2021-12-17,2021,Malfunction,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+63,13091235,OWD,COBAS® EGFR MUTATION TEST V2,2021-12-27,2021,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+64,13091239,OWD,COBAS® EGFR MUTATION TEST V2,2021-12-27,2021,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+65,13146193,OWD,COBAS® EGFR MUTATION TEST V2,2022-01-03,2022,Malfunction,False_Positive_Result,False_Positive_Result
+66,13146194,OWD,COBAS® EGFR MUTATION TEST V2,2022-01-03,2022,Malfunction,False_Positive_Result,False_Positive_Result
+67,13170374,OWD,COBAS® EGFR MUTATION TEST V2,2022-01-05,2022,Malfunction,False_Positive_Result,False_Positive_Result
+68,13176680,OWD,COBAS® EGFR MUTATION TEST V2,2022-01-06,2022,Malfunction,False_Positive_Result,False_Positive_Result
+69,13176683,OWD,COBAS® EGFR MUTATION TEST V2,2022-01-06,2022,Malfunction,False_Positive_Result,False_Positive_Result
+70,13239862,OWD,COBAS® EGFR MUTATION TEST V2,2022-01-12,2022,Malfunction,False_Positive_Result,False_Positive_Result
+71,13306773,OWD,COBAS® EGFR MUTATION TEST V2,2022-01-20,2022,Malfunction,False_Positive_Result,False_Positive_Result
+72,13306774,OWD,COBAS® EGFR MUTATION TEST V2,2022-01-20,2022,Malfunction,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+73,13306777,OWD,COBAS® EGFR MUTATION TEST V2,2022-01-20,2022,Malfunction,False_Positive_Result,False_Positive_Result
+74,13306847,OWD,COBAS® EGFR MUTATION TEST V2,2022-01-20,2022,Malfunction,False_Positive_Result,False_Positive_Result
+75,13306909,OWD,COBAS® EGFR MUTATION TEST V2,2022-01-20,2022,Malfunction,False_Positive_Result,False_Positive_Result
+76,13306913,OWD,COBAS® EGFR MUTATION TEST V2,2022-01-20,2022,Malfunction,False_Positive_Result,False_Positive_Result
+77,13341916,OWD,COBAS® EGFR MUTATION TEST V2,2022-01-25,2022,Malfunction,False_Positive_Result,False_Positive_Result
+78,13346836,OWD,COBAS® EGFR MUTATION TEST V2,2022-01-25,2022,Malfunction,False_Positive_Result,False_Positive_Result
+79,13346879,OWD,COBAS® EGFR MUTATION TEST V2,2022-01-25,2022,Malfunction,False_Positive_Result,False_Positive_Result
+80,13431180,OWD,COBAS® EGFR MUTATION TEST V2,2022-02-02,2022,Malfunction,False_Positive_Result,False_Positive_Result
+81,13474912,PQP,ONCOMINE COMPREHENSIVE ASSAY PLUS,2022-02-07,2022,Malfunction,Non_CDx_or_Query_Noise,Non_CDx_or_Query_Noise
+82,13549685,OWD,COBAS® EGFR MUTATION TEST V2,2022-02-17,2022,Injury,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+83,13693150,OWD,COBAS® EGFR MUTATION TEST V2,2022-03-08,2022,Malfunction,False_Positive_Result,False_Positive_Result
+84,13715182,OWD,COBAS® EGFR MUTATION TEST V2,2022-03-09,2022,Malfunction,False_Positive_Result,False_Positive_Result
+85,13769884,OWD,COBAS® EGFR MUTATION TEST V2,2022-03-15,2022,Malfunction,False_Positive_Result,False_Positive_Result
+86,13772249,OWD,COBAS® EGFR MUTATION TEST V2,2022-03-15,2022,Malfunction,False_Positive_Result,False_Positive_Result
+87,14042828,OWD,COBAS® EGFR MUTATION TEST V2,2022-04-07,2022,Malfunction,False_Positive_Result,False_Positive_Result
+88,14052721,OWD,COBAS® EGFR MUTATION TEST V2,2022-04-08,2022,Malfunction,False_Positive_Result,False_Positive_Result
+89,14056300,OWD,COBAS® EGFR MUTATION TEST V2,2022-04-08,2022,Injury,False_Positive_Result,False_Positive_Result
+90,14274477,OWD,COBAS® EGFR MUTATION TEST V2,2022-05-04,2022,Malfunction,False_Positive_Result,False_Positive_Result
+91,14289449,OWD,COBAS® EGFR MUTATION TEST V2,2022-05-05,2022,Malfunction,False_Positive_Result,False_Negative_Result
+92,14431319,OWD,COBAS® EGFR MUTATION TEST V2,2022-05-18,2022,Malfunction,False_Positive_Result,False_Positive_Result
+93,14431633,OWD,COBAS® EGFR MUTATION TEST V2,2022-05-18,2022,Malfunction,False_Positive_Result,False_Positive_Result
+94,14569221,OWD,COBAS® EGFR MUTATION TEST V2,2022-06-01,2022,Malfunction,False_Positive_Result,False_Positive_Result
+95,14596831,OWD,COBAS® EGFR MUTATION TEST V2,2022-06-03,2022,Malfunction,False_Positive_Result,False_Positive_Result
+96,14597260,OWD,COBAS® EGFR MUTATION TEST V2,2022-06-03,2022,Malfunction,False_Positive_Result,False_Positive_Result
+97,14803096,OWD,COBAS® EGFR MUTATION TEST V2,2022-06-24,2022,Malfunction,False_Positive_Result,False_Positive_Result
+98,14978054,OWD,COBAS® EGFR MUTATION TEST V2,2022-07-11,2022,Malfunction,False_Positive_Result,False_Positive_Result
+99,14978093,OWD,COBAS® EGFR MUTATION TEST V2,2022-07-11,2022,Malfunction,False_Positive_Result,False_Positive_Result
+100,15080163,OWD,COBAS® EGFR MUTATION TEST V2,2022-07-21,2022,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+101,15121075,OWD,COBAS® EGFR MUTATION TEST V2,2022-07-28,2022,Malfunction,False_Positive_Result,False_Positive_Result
+102,1516913,MVC,HER-2/NEU (4B5) RABBIT MONOCLONAL ANTIBODY,2009-10-16,2009,Malfunction,False_Negative_Result,False_Negative_Result
+103,15236892,OWD,COBAS® EGFR MUTATION TEST V2,2022-08-16,2022,Malfunction,False_Positive_Result,Reagent_Instrument_Other
+104,15241005,OWD,COBAS® EGFR MUTATION TEST V2,2022-08-17,2022,Malfunction,False_Positive_Result,False_Positive_Result
+105,15348242,OWD,THERASCREEN® FGFR RGQ RT-PCR KIT,2022-09-02,2022,Malfunction,False_Positive_Result,False_Positive_Result
+106,15348243,OWD,THERASCREEN® FGFR RGQ RT-PCR KIT,2022-09-02,2022,Malfunction,False_Positive_Result,False_Positive_Result
+107,15351309,OWD,COBAS® EGFR MUTATION TEST V2,2022-09-02,2022,Malfunction,False_Positive_Result,False_Positive_Result
+108,15391304,OWD,COBAS® EGFR MUTATION TEST V2,2022-09-09,2022,Malfunction,False_Positive_Result,False_Positive_Result
+109,15392990,OWD,ABBOTT REALTIME IDH1 ASSAY,2022-09-09,2022,Injury,False_Negative_Result,False_Negative_Result
+110,15525023,OWD,COBAS® EGFR MUTATION TEST V2,2022-10-01,2022,Malfunction,False_Positive_Result,False_Positive_Result
+111,15572640,OWD,COBAS® EGFR MUTATION TEST V2,2022-10-10,2022,Malfunction,False_Positive_Result,False_Positive_Result
+112,15681974,OWD,COBAS® EGFR MUTATION TEST V2,2022-10-27,2022,Malfunction,False_Positive_Result,False_Positive_Result
+113,15710243,OWD,COBAS® EGFR MUTATION TEST V2,2022-11-01,2022,Malfunction,False_Positive_Result,False_Positive_Result
+114,15711041,MVD,PROBECHEK CONTROL SLIDES FOR PATHVYSION HER-2 DNA PROBE KI,2022-11-01,2022,Malfunction,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+115,1574334,MVC,HER-2/NEU (4B5) RABBIT MONOCLONAL ANTIBODY,2009-12-22,2009,Malfunction,False_Negative_Result,False_Negative_Result
+116,15756237,OWD,COBAS® EGFR MUTATION TEST V2,2022-11-08,2022,Malfunction,False_Positive_Result,False_Positive_Result
+117,15771529,PJG,GENETIC TESTING,2022-11-09,2022,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+118,1579029,MVC,HER-2/NEU (4B5) RABBIT MONOCLONAL ANTIBODY,2009-12-22,2009,Malfunction,False_Negative_Result,False_Negative_Result
+119,15905104,OWD,COBAS® EGFR MUTATION TEST V2,2022-12-02,2022,Malfunction,False_Positive_Result,False_Positive_Result
+120,15971421,OWD,COBAS® EGFR MUTATION TEST V2,2022-12-13,2022,Malfunction,False_Positive_Result,False_Positive_Result
+121,15971806,OWD,COBAS® EGFR MUTATION TEST V2,2022-12-13,2022,Malfunction,False_Positive_Result,False_Positive_Result
+122,15974030,OWD,COBAS® EGFR MUTATION TEST V2,2022-12-13,2022,Injury,False_Positive_Result,False_Positive_Result
+123,16026947,PLS,VENTANA PD-L1 (SP142) ASSAY,2022-12-21,2022,Malfunction,False_Negative_Result,False_Negative_Result
+124,16037680,OWD,COBAS® EGFR MUTATION TEST V2,2022-12-22,2022,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+125,16038110,PLS,VENTANA PD-L1 (SP142) ASSAY,2022-12-22,2022,Malfunction,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+126,16146796,OWD,COBAS® EGFR MUTATION TEST V2,2023-01-12,2023,Malfunction,False_Positive_Result,False_Positive_Result
+127,16161190,PQP,ONCOMINE DX TARGET TEST ASSAY DEFINITION FILE,2023-01-13,2023,Malfunction,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+128,16195200,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-01-18,2023,Malfunction,False_Negative_Result,False_Negative_Result
+129,16198932,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-01-18,2023,Malfunction,False_Negative_Result,False_Negative_Result
+130,16206059,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-01-19,2023,Malfunction,False_Negative_Result,False_Negative_Result
+131,16210519,OWD,COBAS® EGFR MUTATION TEST V2,2023-01-19,2023,Malfunction,False_Positive_Result,False_Positive_Result
+132,16213932,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-01-20,2023,Malfunction,False_Negative_Result,False_Negative_Result
+133,16217337,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-01-20,2023,Malfunction,False_Negative_Result,False_Negative_Result
+134,16218788,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-01-20,2023,Malfunction,False_Negative_Result,False_Negative_Result
+135,16271984,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-01-31,2023,Malfunction,False_Negative_Result,False_Negative_Result
+136,16287385,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-02-02,2023,Malfunction,False_Negative_Result,False_Negative_Result
+137,16287388,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-02-02,2023,Malfunction,False_Negative_Result,False_Negative_Result
+138,16301080,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-02-04,2023,Malfunction,False_Negative_Result,False_Negative_Result
+139,16308306,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-02-06,2023,Malfunction,False_Negative_Result,False_Negative_Result
+140,16330078,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-02-08,2023,Malfunction,False_Negative_Result,False_Negative_Result
+141,16330128,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-02-08,2023,Malfunction,False_Negative_Result,False_Negative_Result
+142,16352097,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-02-10,2023,Malfunction,False_Negative_Result,False_Negative_Result
+143,16362983,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-02-13,2023,Malfunction,False_Negative_Result,False_Negative_Result
+144,16417585,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-02-22,2023,Malfunction,False_Negative_Result,False_Negative_Result
+145,16418777,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-02-22,2023,Malfunction,False_Negative_Result,False_Negative_Result
+146,16466454,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-03-02,2023,Malfunction,False_Negative_Result,False_Negative_Result
+147,16494199,OWD,COBAS® EGFR MUTATION TEST V2,2023-03-07,2023,Malfunction,False_Positive_Result,False_Positive_Result
+148,16547585,QNH,VENTANA ANTI-MLH1 (M1) MOUSE MONOCLONAL PRIMARY ANTIBODY,2023-03-15,2023,Malfunction,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+149,16589884,OWD,COBAS® EGFR MUTATION TEST V2,2023-03-22,2023,Malfunction,False_Positive_Result,False_Positive_Result
+150,16597637,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-03-23,2023,Malfunction,False_Negative_Result,False_Negative_Result
+151,16628888,OWD,COBAS® EGFR MUTATION TEST V2,2023-03-28,2023,Malfunction,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+152,16644130,OWD,COBAS® EGFR MUTATION TEST V2,2023-03-30,2023,Malfunction,False_Positive_Result,False_Positive_Result
+153,16689869,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-04-06,2023,Malfunction,False_Negative_Result,False_Negative_Result
+154,16690134,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-04-06,2023,Malfunction,False_Negative_Result,False_Negative_Result
+155,16852163,OWD,COBAS® EGFR MUTATION TEST V2,2023-05-02,2023,Malfunction,False_Positive_Result,False_Positive_Result
+156,16875457,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-05-05,2023,Malfunction,False_Negative_Result,False_Negative_Result
+157,16900847,OWD,COBAS® EGFR MUTATION TEST V2,2023-05-10,2023,Malfunction,False_Positive_Result,False_Positive_Result
+158,16966825,PQP,GUARDANT360 CDX,2023-05-19,2023,Injury,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+159,16990605,OWD,COBAS® EGFR MUTATION TEST V2,2023-05-24,2023,Malfunction,False_Positive_Result,False_Positive_Result
+160,17039120,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-06-01,2023,Malfunction,False_Negative_Result,False_Negative_Result
+161,17066321,OWD,COBAS® EGFR MUTATION TEST V2,2023-06-05,2023,Malfunction,False_Positive_Result,False_Positive_Result
+162,17173066,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-06-21,2023,Malfunction,False_Negative_Result,False_Negative_Result
+163,17397557,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-07-26,2023,Malfunction,False_Negative_Result,False_Negative_Result
+164,17483340,OWD,COBAS® EGFR MUTATION TEST V2,2023-08-08,2023,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+165,17647147,OWD,COBAS® EGFR MUTATION TEST V2,2023-08-29,2023,Malfunction,False_Positive_Result,False_Positive_Result
+166,17861679,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-10-03,2023,Malfunction,False_Negative_Result,False_Negative_Result
+167,18185433,OWD,COBAS® EGFR MUTATION TEST V2,2023-11-21,2023,Malfunction,False_Positive_Result,False_Positive_Result
+168,18232238,OWD,COBAS® EGFR MUTATION TEST V2,2023-11-29,2023,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+169,1828145,MVD,PROBECHEK PATHVYSION HER-2/NEU CUT-OFF CONTROL SLIDES,2010-09-08,2010,Malfunction,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+170,18302561,OWD,COBAS® EGFR MUTATION TEST V2,2023-12-11,2023,Malfunction,False_Positive_Result,False_Positive_Result
+171,18310693,PLS,VENTANA PD-L1 (SP142) ASSAY,2023-12-12,2023,Malfunction,False_Negative_Result,False_Negative_Result
+172,19012697,PKW,VENTANA ALK (D5F3) CDX ASSAY,2024-04-01,2024,Malfunction,False_Positive_Result,False_Positive_Result
+173,19392302,OWD,COBAS® 4800 BRAF V600 MUTATION TEST,2024-05-24,2024,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+174,20020979,OWE,PROBECHEK ALK NEGATIVE CONTROL SLIDES KIT-IVD,2024-08-21,2024,Malfunction,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+175,20076816,OWE,VYSIS ALK BREAK APART FISH PROBE KIT,2024-08-27,2024,Malfunction,False_Negative_Result,False_Negative_Result
+176,20256942,OWD,COBAS® EGFR MUTATION TEST V2,2024-09-19,2024,Malfunction,Assay_Invalid_or_QNS,Assay_Invalid_or_QNS
+177,20640995,OWD,COBAS® EGFR MUTATION TEST V2,2024-11-08,2024,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+178,20857564,OWD,COBAS® 4800 BRAF V600 MUTATION TEST,2024-12-05,2024,Malfunction,Assay_Invalid_or_QNS,Assay_Invalid_or_QNS
+179,20881871,OWD,COBAS® EGFR MUTATION TEST V2,2024-12-09,2024,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+180,21706518,OWD,COBAS® EGFR MUTATION TEST V2 P150044,2025-03-27,2025,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+181,21864421,OWD,COBAS® EGFR MUTATION TEST V2,2025-04-18,2025,Injury,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+182,23378936,OWD,COBAS® EGFR MUTATION TEST V2,2025-10-24,2025,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+183,23958770,OWD,COBAS® EGFR MUTATION TEST V2,2026-01-05,2026,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+184,24022098,OWD,COBAS® EGFR MUTATION TEST V2,2026-01-09,2026,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+185,24753436,OWD,COBAS® EGFR MUTATION TEST V2 P150044,2026-04-01,2026,Malfunction,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+186,24772329,PQP,FOUNDATIONONE®CDX,2026-04-02,2026,Malfunction,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+187,24772330,PQP,FOUNDATIONONE®CDX,2026-04-02,2026,Malfunction,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+188,24772331,PQP,FOUNDATIONONE®CDX,2026-04-02,2026,Malfunction,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+189,24772332,PQP,FOUNDATIONONE®CDX,2026-04-02,2026,Malfunction,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+190,24772333,PQP,FOUNDATIONONE®CDX,2026-04-02,2026,Malfunction,False_Positive_Result,False_Positive_Result
+191,24780572,PQP,FOUNDATIONONE®CDX,2026-04-03,2026,Malfunction,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+192,24888204,OWD,COBAS® EGFR MUTATION TEST V2 P150044,2026-04-15,2026,Malfunction,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+193,2507887,MVC,CONFIRM ANTI-HER-2/NEU (4B5) PRIMARY ANTIBODY,2012-03-20,2012,Other,False_Negative_Result,False_Negative_Result
+194,25166741,PQP,ONCOMINE¿ DX EXPRESS TEST,2026-05-13,2026,Malfunction,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+195,25606605,OWD,COBAS® EGFR MUTATION TEST V2 P150044,2026-06-24,2026,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+196,2651332,MVC,HER-2/NEU (4B5) RABBIT MONOCLONAL ANTIBODY,2009-09-25,2009,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+197,2708830,OWE,PROBECHECK ALK NEGATIVE CONTROL SLIDES,2012-04-18,2012,Malfunction,False_Positive_Result,Assay_Invalid_or_QNS
+198,2816000,MVC,PATHWAY ANTI-HER-2/NEU (4B5) RABBIT MONOCLONAL PRIMARY ANTIBODY,2012-11-01,2012,,False_Negative_Result,False_Negative_Result
+199,3002990,MVC,PATHWAY ANTI-HER-2/NEU (4B5) RABBIT MONOCLONAL PRIMARY ANTIBODY,2013-03-13,2013,,False_Negative_Result,False_Negative_Result
+200,3112594,OWE,PROBECHEK ALK NEGATIVE CONTROL SLIDES,2013-05-14,2013,Malfunction,False_Positive_Result,Assay_Invalid_or_QNS
+201,3350421,MVC,BOND ORACLE HER2 IHC SYSTEM,2013-08-27,2013,Malfunction,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+202,3360538,OWE,PROBECHECK ALK NEGATIVE CONTROL SLIDES,2013-09-20,2013,Malfunction,False_Positive_Result,Assay_Invalid_or_QNS
+203,3581622,NYQ,HER2 CISH PHARMDX KIT,2014-01-16,2014,Malfunction,False_Negative_Result,False_Negative_Result
+204,3581659,NYQ,HER2 CISM PHARMDX KIT,2014-01-16,2014,Malfunction,False_Negative_Result,False_Negative_Result
+205,3581660,NYQ,HER2 CISH PHARMDEX KIT,2014-01-16,2014,Malfunction,False_Negative_Result,False_Negative_Result
+206,3581661,NYQ,HER2 CISM PHARMDX KIT,2014-01-16,2014,Malfunction,False_Negative_Result,False_Negative_Result
+207,3581662,NYQ,HER2 CISH PHARMDX KIT,2014-01-16,2014,Malfunction,False_Negative_Result,False_Negative_Result
+208,3581664,NYQ,HER2 CISH PHARMDX KIT,2014-01-16,2014,Malfunction,False_Negative_Result,False_Negative_Result
+209,3581681,NYQ,HER2 CISH PHARMDX KIT,2014-01-16,2014,Malfunction,False_Negative_Result,False_Negative_Result
+210,3843073,OWD,COBAS EGFR MUTATION TEST,2014-01-29,2014,,Reagent_Instrument_Other,Reagent_Instrument_Other
+211,3843074,OWD,COBAS EGFR MUTATION TEST,2014-01-29,2014,,Reagent_Instrument_Other,Reagent_Instrument_Other
+212,3987591,MVC,PATHYWAY ANTI-HER-2/NEU (4B5) RABBIT MONO,2014-07-25,2014,Injury,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+213,4419759,OWD,COBAS EGFR MUTATION TEST,2015-01-14,2015,,False_Positive_Result,False_Positive_Result
+214,4956796,OWE,VYSIS ALK BREAK APART FISH PROBE KIT,2015-07-31,2015,Malfunction,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+215,50417756,MVC,PATHWAY Anti-HER-2/neu (4B5) Rabbit Monoclonal Primary Antib,2026-08-24,2026,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+216,50882042,OWD,cobas® EGFR Mutation Test v2,2026-09-24,2026,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+217,50946527,OWD,cobas® EGFR Mutation Test v2 P150044,2026-09-30,2026,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+218,51125487,PKW,ALK (D5F3) C5 US Export,2026-10-16,2026,Injury,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+219,5153141,MVC,BOND ORACLE HER2 IHC SYSTEM,2015-10-13,2015,Malfunction,False_Negative_Result,False_Negative_Result
+220,5230954,MVC,HERCEPTEST,2015-11-17,2015,,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+221,5266164,MVC,HERCEPTEST,2015-12-03,2015,,Reagent_Instrument_Other,Reagent_Instrument_Other
+222,5266278,MVC,HERCEPTEST,2015-12-04,2015,,Reagent_Instrument_Other,Reagent_Instrument_Other
+223,5275490,MVD,PROBECHEK CONTROL SLIDES FOR PATHVYSION HER-2 DNA PROBE KIT,2015-12-08,2015,Malfunction,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+224,5369068,NYQ,,2016-01-14,2016,Injury,False_Positive_Result,False_Positive_Result
+225,5440951,MVC,BOND ORACLE HER2 IHC SYSTEM,2016-02-10,2016,Injury,False_Negative_Result,False_Negative_Result
+226,5440961,MVC,BOND ORACLE HER2 IHC SYSTEM,2016-02-10,2016,Injury,False_Negative_Result,False_Negative_Result
+227,5440962,MVC,BOND ORACLE HER2 IHC SYSTEM,2016-02-10,2016,Injury,False_Negative_Result,False_Negative_Result
+228,5673955,NYQ,HER2 CISH PHARMD KIT,2016-05-23,2016,,False_Negative_Result,False_Negative_Result
+229,5864091,OWE,PROBECHECK ALK POSITIVE CONTROL SLIDES,2016-08-10,2016,Malfunction,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+230,6211049,OWD,THXID BRAF,2016-12-28,2016,Malfunction,Assay_Invalid_or_QNS,Assay_Invalid_or_QNS
+231,6244459,PLS,PD-L1 IHC 22C3 PHARMDX,2017-01-11,2017,Malfunction,Reagent_Instrument_Other,Reagent_Instrument_Other
+232,6450743,OWD,COBAS 4800 BRAF V600 MUTATION TEST,2017-03-31,2017,Injury,False_Negative_Result,False_Negative_Result
+233,6451114,OWD,COBAS 4800 BRAF V600 MUTATION TEST,2017-03-31,2017,Injury,False_Negative_Result,False_Negative_Result
+234,6715098,PLS,,2017-07-14,2017,Injury,Assay_Invalid_or_QNS,Assay_Invalid_or_QNS
+235,7121097,PQP,ONCOMINE DX TARGET TEST PRODUCT,2017-12-15,2017,Malfunction,Bioinformatics_Software_Error,Bioinformatics_Software_Error
+236,7227790,NQF,"NIVOLUMAB, 240 MG PD-I1 IHC NIVOLUMAB PHARMDX",2018-01-29,2018,Injury,Reagent_Instrument_Other,Reagent_Instrument_Other
+237,7293259,PQP,ONCOMINE (TM) DX TARGET TEST,2018-02-23,2018,Malfunction,False_Negative_Result,False_Negative_Result
+238,7298180,OWE,PROBECHEK ALK POSITIVE CONTROL SLIDES,2018-02-26,2018,Malfunction,Reagent_Instrument_Other,Assay_Invalid_or_QNS
+239,7303925,PKW,,2018-02-28,2018,Injury,Assay_Invalid_or_QNS,Assay_Invalid_or_QNS
+240,7346049,PKW,,2018-03-16,2018,Injury,False_Positive_Result,False_Positive_Result
+241,7598042,MVC,HERCEPTEST FOR THE DAKO AUTOSTAINER,2018-06-13,2018,Malfunction,False_Negative_Result,False_Negative_Result
+242,7598050,MVC,HERCEPTEST FOR AUTOMATED LINK PLATFORMS,2018-06-13,2018,Malfunction,False_Negative_Result,False_Negative_Result
+243,8674703,PKW,ANTI-ALK (D5F3) RABBIT MONOCLONAL PRIMARY ANTIBODY,2019-06-06,2019,Injury,False_Positive_Result,False_Positive_Result
+244,9613389,OWD,ABBOTT REALTIME IDH1 AMPLIFICATION REAGENT KIT,2020-01-21,2020,Malfunction,Assay_Invalid_or_QNS,Assay_Invalid_or_QNS
+245,9720572,PQP,F1CDX,2020-02-14,2020,,Non_CDx_or_Query_Noise,Non_CDx_or_Query_Noise
+246,9845343,OWD,THERASCREEN EGFR RGQ PCR KIT,2020-03-17,2020,Injury,False_Positive_Result,False_Positive_Result
+247,9845345,OWD,THERASCREEN EGFR RGQ PCR KIT,2020-03-17,2020,Injury,False_Positive_Result,False_Positive_Result

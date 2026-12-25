@@ -1,0 +1,65 @@
+pma_number,product_code,platform,applicant,trade_name,orig_decision_date,orig_year,withdrawal_date_apwd,is_withdrawn_apwd,era,total_pma_records,n_supplements,supp_per_year,expedited_flag,is_pqp,active_py_recall_era,admin_py_recall_era,orig_rec_src
+P020055,NKF,IHC_CDx,"Ventana Medical Systems, Inc.",VENTANA MEDICAL SYSTEMS PATHWAY ANTI-C-KIT (9.7) PRIMARY ANTIBODY,2004-08-11,2004,,0,SingleGene_1997_2016,32,31,1.388,N,0,22.33265,22.33265,in_14code_census
+P030044,NQF,IHC_CDx,"Agilent Technologies, Inc.",DAKOCYTOMATION EGFR PHARMDX,2004-02-12,2004,2024-04-11,1,SingleGene_1997_2016,8,7,0.347,N,0,20.16153,22.8282,in_14code_census
+P040005,MVD,ISH_FISH_CDx,"Agilent Technologies Singapore (International) Pte , Ltd.",DAKOCYTOMATION HER2 FISH PHARMDX KIT,2005-05-03,2005,,0,SingleGene_1997_2016,15,14,0.648,N,0,21.60712,21.60712,in_14code_census
+P040011,NKF,IHC_CDx,"Dako North America, Inc.",C-KIT PHARMDX,2005-06-27,2005,2018-05-23,1,SingleGene_1997_2016,4,3,0.232,N,0,12.90349,21.45654,in_14code_census
+P040030,MVC,IHC_CDx,"Biogenex Laboratories, Inc.",INSITE HER-2/NEU KIT,2004-12-22,2004,2006-03-15,1,SingleGene_1997_2016,1,0,0.0,N,0,1.22656,21.96851,in_14code_census
+P050040,NYQ,ISH_FISH_CDx,Invitrogen Corporation,SPOT-LIGHT HER2 CISH KIT,2008-07-01,2008,2015-01-07,1,SingleGene_1997_2016,4,3,0.46,N,0,6.51882,18.4449,in_14code_census
+P090015,MVC,IHC_CDx,Leica Biosystems,BOND ORACLE HER2 IHC SYSTEM,2012-04-18,2012,,0,SingleGene_1997_2016,15,14,0.956,N,0,14.6475,14.6475,in_14code_census
+P100024,NYQ,ISH_FISH_CDx,Dako Denmark A/S,HER2 CISH PHARMDX KIT,2011-11-30,2011,2018-01-24,1,SingleGene_1997_2016,14,13,2.113,N,0,6.15195,15.0308,in_14code_census
+P100027,NYQ,ISH_FISH_CDx,"Ventana Medical Systems, Inc.",INFORM HER2 DUAL ISH DNA PROBE COCKTAIL,2011-06-14,2011,2024-05-07,1,SingleGene_1997_2016,40,39,3.024,N,0,12.89802,15.4935,in_14code_census
+P110012,OWE,ISH_FISH_CDx,"Abbott Molecular, Inc.","VYSIS ALK BREAK APART FISH PROBE KIT, VYSIS PARAFFIN PRETREATMENT IV & POST HYBRIDIZATION WASH BUFFER KIT PROBECHEK ALK",2011-08-26,2011,,0,SingleGene_1997_2016,24,23,1.504,Y,0,15.29363,15.29363,in_14code_census
+P110020,OWD,Tissue_Germline_PCR_CDx,"Roche Molecular Systems, Inc.",COBAS 4800 BRAF V600 MUTATION TEST,2011-08-17,2011,,0,SingleGene_1997_2016,47,46,3.003,N,0,15.31828,15.31828,in_14code_census
+P110027,OWD,Tissue_Germline_PCR_CDx,QIAGEN GmbH,THERASCREEN KRAS RGQ PCR KIT,2014-05-23,2014,,0,SingleGene_1997_2016,18,17,1.354,N,0,12.55305,12.55305,in_14code_census
+P110030,OWD,Tissue_Germline_PCR_CDx,"QIAGEN Manchester, Ltd.",THERASCREEN KRAS RGQ PCR KIT,2012-07-06,2012,2014-11-07,1,SingleGene_1997_2016,1,0,0.0,N,0,2.33812,14.43121,in_14code_census
+P120014,OWD,Tissue_Germline_PCR_CDx,"bioMerieux, Inc.",BIOMERIEUX THXID BRAF ASSAY KIT,2013-05-29,2013,2024-06-24,1,SingleGene_1997_2016,13,12,1.084,Y,0,11.07187,13.53593,in_14code_census
+P120019,OWD,Tissue_Germline_PCR_CDx,Roche,COBAS EGFR MUTATION TEST,2013-05-14,2013,,0,SingleGene_1997_2016,45,44,3.241,Y,0,13.577,13.577,in_14code_census
+P120022,OWD,Tissue_Germline_PCR_CDx,QIAGEN GmbH,THERASCREEN EGFR RGQ PCR KIT,2013-07-12,2013,,0,SingleGene_1997_2016,21,20,1.491,Y,0,13.41547,13.41547,in_14code_census
+P140020,PJG,Tissue_Germline_PCR_CDx,Myriad Genetic Laboratories,BRACANALYSIS CDX,2014-12-19,2014,,0,SingleGene_1997_2016,24,23,1.92,Y,0,11.9781,11.9781,in_14code_census
+P140023,OWD,Tissue_Germline_PCR_CDx,"Roche Molecular Systems, Inc.",COBAS KRAS MUTATION TEST,2015-05-07,2015,,0,SingleGene_1997_2016,34,33,2.845,N,0,11.59754,11.59754,in_14code_census
+P140025,PKW,IHC_CDx,"Ventana Medical Systems, Inc.",VENTANA ALK (D5F3) CDX ASSAY,2015-06-12,2015,,0,SingleGene_1997_2016,23,22,1.913,N,0,11.49897,11.49897,in_14code_census
+P150013,PLS,IHC_CDx,"Agilent Technologies, Inc.",PD-L1 IHC 22C3 PHARMDX,2015-10-02,2015,,0,SingleGene_1997_2016,36,35,3.127,Y,0,11.19233,11.19233,in_14code_census
+P150025,PLS,IHC_CDx,"Agilent Technologies, Inc.",PD-L1 IHC 28-8 PHARMDX (NON-SQUAMOUS NSCLC INDICATION),2015-10-09,2015,,0,SingleGene_1997_2016,14,14,1.253,N,0,11.17317,11.17317,cross_code_recovered_orig
+P150027,PLS,IHC_CDx,"Dako North America, Inc.",PD-L1 IHC 28-8 pharmDx,2016-01-23,2016,,0,SingleGene_1997_2016,5,4,0.368,N,0,10.88296,10.88296,in_14code_census
+P150041,PNK,ISH_FISH_CDx,"Abbott Molecular, Inc.",VYSIS CLL FISH PROBE KIT,2016-04-11,2016,,0,SingleGene_1997_2016,9,8,0.75,N,0,10.66667,10.66667,in_14code_census
+P150044,OWD,Liquid_Dual_PCR_CDx,"Roche Molecular Systems, Inc.",cobas EGFR MUTATION TEST v2,2016-09-28,2016,,0,SingleGene_1997_2016,1,0,0.0,Y,0,10.20123,10.20123,in_14code_census
+P150047,OWD,Liquid_Dual_PCR_CDx,"Roche Molecular Systems, Inc.",cobas EGFR MUTATION TEST v2,2016-06-01,2016,,0,SingleGene_1997_2016,3,2,0.19,Y,0,10.52704,10.52704,in_14code_census
+P160002,PLS,IHC_CDx,"Ventana Medical Systems, Inc.",VENTANA PD-L1(SP142) CDX ASSAY,2016-05-18,2016,,0,SingleGene_1997_2016,20,19,1.798,N,0,10.56537,10.56537,in_14code_census
+P160006,PLS,IHC_CDx,"Ventana Medical Systems, Inc.",VENTANA PD-L1 (SP142) Assay,2016-10-18,2016,,0,SingleGene_1997_2016,1,0,0.0,Y,0,10.14648,10.14648,in_14code_census
+P160018,PQP,Tissue_NGS_CDx,"Foundation Medicine, Inc.",FoundationFocus CDxBRCA,2016-12-19,2016,2025-03-14,1,SingleGene_1997_2016,2,1,0.121,Y,1,8.23272,9.97673,in_14code_census
+P160038,PQP,Tissue_NGS_CDx,"Illumina, Inc.",Praxis Extended RAS Panel,2017-06-29,2017,2023-12-22,1,NGS_Liquid_2017_2026,26,25,3.858,Y,1,6.48049,9.45106,in_14code_census
+P160040,OWD,Tissue_Germline_PCR_CDx,"Invivoscribe Technologies, Inc.",LeukoStrat CDx FLT3 Mutation Assay,2017-04-28,2017,,0,NGS_Liquid_2017_2026,13,12,1.247,Y,0,9.62081,9.62081,in_14code_census
+P160045,PQP,Tissue_NGS_CDx,Life Technologies Corporation,Oncomine Dx Target Test,2017-06-22,2017,,0,NGS_Liquid_2017_2026,45,44,4.646,N,1,9.47023,9.47023,in_14code_census
+P160046,PLS,IHC_CDx,"Ventana Medical Systems, Inc.",VENTANA PD-L1 (SP263) ASSAY,2017-05-01,2017,,0,NGS_Liquid_2017_2026,17,16,1.664,N,0,9.61259,9.61259,in_14code_census
+P170005,OWD,Tissue_Germline_PCR_CDx,"Abbott Molecular, Inc.",Abbott RealTime IDH2,2017-08-01,2017,,0,NGS_Liquid_2017_2026,7,6,0.641,N,0,9.36071,9.36071,in_14code_census
+P170019,PQP,Tissue_NGS_CDx,"Foundation Medicine, Inc.",FoundationOne CDx,2017-11-30,2017,,0,NGS_Liquid_2017_2026,62,61,6.756,Y,1,9.02943,9.02943,in_14code_census
+P170041,OWD,Tissue_Germline_PCR_CDx,"Abbott Molecular, Inc.",Abbott RealTime IDH1,2018-07-20,2018,,0,NGS_Liquid_2017_2026,10,9,1.072,N,0,8.39425,8.39425,in_14code_census
+P180043,OWD,Tissue_Germline_PCR_CDx,QIAGEN GmbH,therascreen FGFR RGQ RT-PCR Kit,2019-04-12,2019,,0,NGS_Liquid_2017_2026,10,9,1.174,N,0,7.66598,7.66598,in_14code_census
+P190001,OWD,Liquid_Dual_PCR_CDx,QIAGEN GmbH,therascreen PIK3CA RGQ PCR Kit,2019-05-24,2019,,0,NGS_Liquid_2017_2026,3,2,0.265,N,0,7.55099,7.55099,in_14code_census
+P190004,OWD,Liquid_Dual_PCR_CDx,QIAGEN GmbH,therascreen PIK3CA RGQ PCR Kit,2019-05-24,2019,,0,NGS_Liquid_2017_2026,1,0,0.0,N,0,7.55099,7.55099,in_14code_census
+P190014,PJG,HRD_NGS_CDx,"Myriad Genetic Laboratories, Inc.",myChoice HRD CDx,2019-10-23,2019,,0,NGS_Liquid_2017_2026,11,10,1.402,N,0,7.13484,7.13484,in_14code_census
+P190026,OWD,Tissue_Germline_PCR_CDx,QIAGEN GmbH,therascreen BRAF V600E RGQ PCR Kit,2020-04-15,2020,,0,NGS_Liquid_2017_2026,2,1,0.15,N,0,6.65572,6.65572,in_14code_census
+P190031,NYQ,ISH_FISH_CDx,"Ventana Medical Systems, Inc.",HER2 Dual ISH DNA Probe Cocktail,2020-07-28,2020,,0,NGS_Liquid_2017_2026,14,13,2.041,N,0,6.37098,6.37098,in_14code_census
+P190032,PQP,Liquid_ctDNA_NGS,"Foundation Medicine, Inc.",FoundationOne Liquid CDx (F1 Liquid CDx),2020-08-26,2020,,0,NGS_Liquid_2017_2026,29,28,4.45,N,1,6.29158,6.29158,in_14code_census
+P200006,PQP,Liquid_ctDNA_NGS,"Foundation Medicine, Inc.",FoundationOne Liquid CDx (F1 Liquid CDx),2020-10-26,2020,,0,NGS_Liquid_2017_2026,5,4,0.653,N,1,6.12457,6.12457,in_14code_census
+P200010,PQP,Liquid_ctDNA_NGS,"Guardant Health, Inc.",Guardant360 CDx,2020-08-07,2020,,0,NGS_Liquid_2017_2026,31,30,4.729,N,1,6.3436,6.3436,in_14code_census
+P200011,PQP,Tissue_NGS_CDx,Pillar Biosciences,ONCO/Reveal Dx Lung & Colon Cancer Assay (O/RDx-LCCA),2021-07-30,2021,,0,NGS_Liquid_2017_2026,3,2,0.373,N,1,5.36619,5.36619,in_14code_census
+P200014,OWD,Tissue_Germline_PCR_CDx,"Roche Molecular System, Inc.",cobas® EZH2 Mutation Test,2020-06-18,2020,2026-07-06,1,NGS_Liquid_2017_2026,11,10,1.653,N,0,6.04791,6.48049,in_14code_census
+P200016,PQP,Liquid_ctDNA_NGS,"Foundation Medicine, Inc.",FoundationOne Liquid CDx,2020-11-06,2020,,0,NGS_Liquid_2017_2026,3,2,0.328,N,1,6.09446,6.09446,in_14code_census
+P200019,QNH,IHC_CDx,Ventana Medical Systems,VENTANA MMR RxDx Panel,2021-04-22,2021,,0,NGS_Liquid_2017_2026,13,12,2.129,N,0,5.63723,5.63723,in_14code_census
+P210001,QNH,IHC_CDx,"Ventana Medical Systems, Inc. (Roche Tissue Diagnostics)",VENTANA MMR RxDx Panel,2021-08-17,2021,,0,NGS_Liquid_2017_2026,15,14,2.633,N,0,5.31691,5.31691,in_14code_census
+P210002,OWD,Tissue_Germline_PCR_CDx,QIAGEN GmbH,therascreen PDGFRA RGQ PCR Kit,2023-06-29,2023,,0,NGS_Liquid_2017_2026,1,0,0.0,N,0,3.45243,3.45243,in_14code_census
+P210011,PQP,Tissue_NGS_CDx,"Tempus AI, Inc.",xT CDx,2023-04-28,2023,,0,NGS_Liquid_2017_2026,6,5,1.38,N,1,3.62218,3.62218,in_14code_census
+P210040,PQP,Liquid_ctDNA_NGS,Exact Sciences Corporation,RESOLUTION ctDx FIRST,2022-12-12,2022,2025-06-05,1,NGS_Liquid_2017_2026,2,1,0.403,N,1,2.48049,3.99726,in_14code_census
+P220005,OWD,Tissue_Germline_PCR_CDx,"Entrogen, Inc.",CRCDx RAS Mutation Detection Assay Kit,2023-09-29,2023,,0,NGS_Liquid_2017_2026,1,0,0.0,N,0,3.20055,3.20055,in_14code_census
+P230011,PQP,Tissue_NGS_CDx,"Illumina, Inc.",TruSight Oncology Comprehensive,2024-08-21,2024,,0,NGS_Liquid_2017_2026,10,9,3.904,N,1,2.30527,2.30527,in_14code_census
+P240010,PQP,Tissue_NGS_CDx,Caris Life Sciences,MI Cancer Seek,2024-11-05,2024,,0,NGS_Liquid_2017_2026,9,8,3.815,N,1,2.09719,2.09719,in_14code_census
+P240040,PQP,Tissue_NGS_CDx,Life Technologies Corporation,Oncomine Dx Express Test,2025-07-02,2025,,0,NGS_Liquid_2017_2026,7,6,4.158,N,1,1.44285,1.44285,in_14code_census
+P250004,QNH,IHC_CDx,"Agilent Technologies, Inc.",MMR IHC Panel pharmDx (Dako Omnis),2025-08-15,2025,,0,NGS_Liquid_2017_2026,2,1,0.756,N,0,1.32238,1.32238,in_14code_census
+P250027,PQP,Liquid_ctDNA_NGS,"Guardant Health, Inc.",Guardant360® Liquid CDx,2026-05-19,2026,,0,NGS_Liquid_2017_2026,2,1,1.773,N,1,0.564,0.564,in_14code_census
+P250036,PQP,Tissue_NGS_CDx,"Personal Genome Diagnostics, Inc.",PGDx elio tissue complete CDx,2026-07-30,2026,,0,NGS_Liquid_2017_2026,1,0,0.0,N,1,0.36687,0.36687,in_14code_census
+P260004,PQP,Liquid_ctDNA_NGS,"Natera, Inc.",Signatera CDx,2026-05-15,2026,,0,NGS_Liquid_2017_2026,1,0,0.0,N,1,0.57495,0.57495,in_14code_census
+P940004,MVD,ISH_FISH_CDx,"Ventana Medical Systems, Inc.",ONCOR(R) AMPLITECT(TM) HER/NEU(ERBB2)GENE AMPLIFI,1997-12-30,1997,2007-10-22,1,SingleGene_1997_2016,2,1,0.102,N,0,4.80493,23.94251,in_14code_census
+P980018,MVC,IHC_CDx,"Agilent Technologies Singapore (International) Pte , Ltd.",DAKO HERCEPTEST,1998-09-25,1998,,0,SingleGene_1997_2016,28,27,0.957,N,0,23.94251,23.94251,in_14code_census
+P980024,MVD,ISH_FISH_CDx,"Abbott Molecular, Inc.",PATHVYSION HER-2 DNA PROBE KIT,1998-12-11,1998,,0,SingleGene_1997_2016,23,22,0.786,N,0,23.94251,23.94251,in_14code_census
+P990081,MVC,IHC_CDx,"Ventana Medical Systems, Inc.",PATHWAY ANTI-HCR-2/NCU (4B5) RABBIT MONOCLONAL PRIMARY ANTIBODY,2000-11-28,2000,,0,SingleGene_1997_2016,56,55,2.113,N,0,23.94251,23.94251,in_14code_census

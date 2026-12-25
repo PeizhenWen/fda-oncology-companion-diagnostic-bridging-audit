@@ -1,0 +1,8 @@
+product_code,n_recalls,n_unique_events,n_linked_unique_events,n_linked_records,active_pma_years,active_event_rate_per_100py,n_with_official_post_date,lag_median_days,lag_max_days,Bioinformatics_Software_Pipeline,Bioinformatics_Software_Pipeline_uniq,Analytical_False_Positive,Analytical_False_Positive_uniq,Analytical_False_Negative,Analytical_False_Negative_uniq,Analytical_Bidirectional_FP_FN,Analytical_Bidirectional_FP_FN_uniq,Labeling_Regulatory_Compliance,Labeling_Regulatory_Compliance_uniq,Reagent_Manufacturing_QC,Reagent_Manufacturing_QC_uniq
+PQP,18,14,16,19,76.89,20.81,11,65.0,1109,11,10,1,1,1,1,0,0,5,2,0,0
+OWD,13,10,8,11,170.1,4.7,4,82.5,190,0,0,6,4,2,2,2,1,2,2,1,1
+MVC,8,4,3,7,63.76,4.71,8,34.0,180,0,0,4,1,1,1,0,0,1,1,2,1
+NYQ,5,4,3,3,31.94,9.39,4,31.5,58,0,0,0,0,1,1,0,0,2,1,2,2
+PLS,2,2,2,2,63.57,3.15,1,49.0,49,0,0,0,0,1,1,0,0,1,1,0,0
+NKF,1,1,0,0,35.24,0.0,1,229.0,229,0,0,1,1,0,0,0,0,0,0,0,0
+POOLED_ONCOLOGY_ALL64_PMAS,47,35,32,42,580.86,5.51,29,49.0,1109,11,10,12,7,6,6,2,1,11,7,5,4

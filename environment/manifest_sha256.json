@@ -1,0 +1,86 @@
+{
+  "code/01_download_full_data.py": {
+    "bytes": 26879,
+    "sha256": "bd4124eb0f056cf5a7159d6f0c457995a1d8d11dcfdf7c4ef844417ecd176132"
+  },
+  "code/01b_download_ivd_baseline_pmc_ctgov.py": {
+    "bytes": 26095,
+    "sha256": "d2a2b85a20ebcf60dbbeb1544b6616c00aa260aa5dfad8fc63c4f0e8aee99f89"
+  },
+  "code/01c_refresh_mhra_hc_and_p150025.py": {
+    "bytes": 13230,
+    "sha256": "af19ab4e67fa37c0d0f96114642804ec0e67855d2bcc0a67b8ee1ac53684d80f"
+  },
+  "code/02_analyze_p10.py": {
+    "bytes": 103013,
+    "sha256": "792af8acde3f48c10b8ea003e8c841e50a3022707e449cc7663003f8a1332a7b"
+  },
+  "code/02b_r_p10_crossverify.R": {
+    "bytes": 26631,
+    "sha256": "5039b933a6405321073dafaabf2b08c6b3d6ccca3e236f39e7a887af8f33ea3f"
+  },
+  "code/04_make_figures.py": {
+    "bytes": 34185,
+    "sha256": "2ad2d67135c3625d12d39f3ec596178d5dc0489b69df150b058ae1ffeddd1f60"
+  },
+  "results/master_results.json": {
+    "bytes": 79593,
+    "sha256": "85b0f35be2121179b1d86a392a362f7f135cfe66462ade2a2af0b9920c32a645"
+  },
+  "results/p10_concordance_table.csv": {
+    "bytes": 7964,
+    "sha256": "2677753ff2acda73c28739eefb2e9705f84bdb21769092fc4ecf5b11b22872e7"
+  },
+  "results/p10_ivd_baseline_inputs.json": {
+    "bytes": 93,
+    "sha256": "7a18b8f0be6e53f20b283b8c35da6df342a5914075d78cdb0993fc77c51427cd"
+  },
+  "results/p10_maude_adjudication.csv": {
+    "bytes": 29456,
+    "sha256": "69a04e4071239869aba1b71d31d94fc5946f40da02d07d2d4103ce94eef3261b"
+  },
+  "results/p10_pma_64_ledger.csv": {
+    "bytes": 11459,
+    "sha256": "978a619d34eb9db6f016c4ac1a242e84751e2c7adc912630b5bd585b21767e73"
+  },
+  "results/p10_qns_itt_pairs.csv": {
+    "bytes": 580,
+    "sha256": "a66738ea8fe0e3f7d1a6b98f051997c7de909bdfff85720d540da1020a934dc4"
+  },
+  "results/p10_recall_adjudication.csv": {
+    "bytes": 28444,
+    "sha256": "cab4217dfb4eda06953abd19712cfdeba8081af6633367c1a3dcb16152a934a4"
+  },
+  "results/p10_recall_excluded_non_oncology.csv": {
+    "bytes": 476,
+    "sha256": "2b09a56e4e8b1eb27314ca4de1d8f9ae6b028fbe56ddf54bd0f5c7eb1ab8cdad"
+  },
+  "results/p10_recall_first_event.csv": {
+    "bytes": 5129,
+    "sha256": "cf812767a389a1e77c3253765092e7633da31b0f0f2000919f1a6916c5ebd65f"
+  },
+  "results/p10_recall_pma_linkage.csv": {
+    "bytes": 3181,
+    "sha256": "5a0eeda7aaccb5daf5acbd9e191da2b6f88486ac3d94030d61bf79d5367df92a"
+  },
+  "results/p10_recall_survival_ag.csv": {
+    "bytes": 89329,
+    "sha256": "754856d491b5586d5cd6e8a82257d9dc26f486e9a052aeb12c020a5e93e975e1"
+  },
+  "results/p10_recall_taxonomy_crosstab.csv": {
+    "bytes": 1002,
+    "sha256": "c924466b56e88b16ac4cb0c4a4ca94cbc871ecde348611986548f54b5c758e56"
+  },
+  "results/pma_withdrawal_dates_fda.json": {
+    "bytes": 551,
+    "sha256": "86399fa586d03d33d49bdac8f766ea4a33c589ced4d87afddf9df7b24cdacc6b"
+  },
+  "results/profound_p200016_table23_input.json": {
+    "bytes": 904,
+    "sha256": "137d0e1b2b16fb65f0a1374d1c026c3950265b98f75fa85bf19c07b31c8f5cc0"
+  },
+  "results/r_crossverify_p10.json": {
+    "bytes": 24115,
+    "sha256": "e65d8c341db87ac90c3a03b79ad4460601b9a91761adf92b6d04becf5e3fdbd0"
+  }
+}

@@ -1,0 +1,2 @@
+raw_row_idx,res_event_number,product_code,recalling_firm,init_date,post_date,enforcement_class,fda_root_cause,reason_for_recall_full,exclusion_rationale
+39,65770,NYQ,Life Technologies Corporation,2013-05-13,2013-08-26,Class II,Process design,Firm received complaints that HSV-2 primers failed to amplify HSV-2 DNA.,"Miscoded non-oncology infectious-disease Analyte Specific Reagent (Herpes Simplex Virus 2 primers, Catalog #18081020) entered under HER2 ISH product code NYQ."

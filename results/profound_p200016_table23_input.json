@@ -1,0 +1,18 @@
+{
+  "source_document": "US Food and Drug Administration. Summary of Safety and Effectiveness Data (SSED): FoundationOne Liquid CDx (PMA P200016), November 6, 2020, Table 19 & Table 23 (pp. 28-36)",
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf20/P200016B.pdf",
+  "trial_identifier": "PROfound (NCT02987543), Cohort A (BRCA1, BRCA2, or ATM alterations in mCRPC) + CTA-negative screen-failure comparator",
+  "total_cta_evaluated": 495,
+  "cohort_a_tissue_positive_itt": 245,
+  "cohort_a_plasma_tested": 181,
+  "cohort_a_plasma_evaluable": 139,
+  "cohort_a_f1lcdx_positive": 111,
+  "cohort_a_f1lcdx_negative": 28,
+  "cohort_a_plasma_test_failed": 42,
+  "cohort_a_no_plasma_tested": 64,
+  "cta_negative_screen_failed_selected": 250,
+  "cta_negative_plasma_evaluable": 194,
+  "cta_negative_f1lcdx_negative": 178,
+  "cta_negative_f1lcdx_positive": 16,
+  "cta_negative_plasma_test_failed": 56
+}

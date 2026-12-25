@@ -1,0 +1,44 @@
+pmcid,pmid,year,assay,platform_class,specimen_type,variant_class,study_design,biomarker,tp,fn,fp,tn,n_pos,n_neg,qns_pos,itt_pos_denom,pp_ppa_pct,itt_ppa_pct,npa_pct
+PMC7518588,32976510,2020,FoundationOne Liquid CDx,Liquid_ctDNA_NGS,Plasma_ctDNA,SNV,Clinical_Bridging,PIK3CA (SOLAR-1 vs Tissue CTA),165,65,0,129,230,129,7,237,71.74,69.62,100.0
+PMC7518588,32976510,2020,FoundationOne Liquid CDx,Liquid_ctDNA_NGS,Plasma_ctDNA,SNV,Clinical_Bridging,EGFR ex19del/L858R vs cobas v2 plasma,84,2,4,87,86,91,0,86,97.67,97.67,95.6
+PMC7518588,32976510,2020,FoundationOne Liquid CDx,Liquid_ctDNA_NGS,Plasma_ctDNA,SNV,Analytical_Platform,Platform-wide SNVs vs evcfDNA NGS,848,34,8,151954,882,151962,0,882,96.15,96.15,99.99
+PMC7518588,32976510,2020,FoundationOne Liquid CDx,Liquid_ctDNA_NGS,Plasma_ctDNA,Indel,Analytical_Platform,Platform-wide Indels vs evcfDNA NGS,23,0,0,3361,23,3361,0,23,100.0,100.0,100.0
+PMC7518588,32976510,2020,FoundationOne Liquid CDx,Liquid_ctDNA_NGS,Plasma_ctDNA,Fusion_Rearrangement,Analytical_Platform,Platform-wide Rearrangements vs evcfDNA NGS,7,0,3,1682,7,1685,0,7,100.0,100.0,99.82
+PMC10325630,34838325,2022,Guardant360 CDx,Liquid_ctDNA_NGS,Plasma_ctDNA,SNV,Clinical_Bridging,KRAS G12C (CodeBreaK100 vs therascreen tissue),82,34,0,73,116,73,0,116,70.69,70.69,100.0
+PMC12417970,40832988,2025,FoundationOne Liquid CDx,Liquid_ctDNA_NGS,Plasma_ctDNA,SNV,Clinical_Bridging,"BRAF V600E CRC vs Tissue CTA (BEACON, incl. 74 uneval)",286,42,3,102,328,105,74,402,87.2,71.14,97.14
+PMC13416939,42391424,2026,FoundationOne Liquid CDx,Liquid_ctDNA_NGS,Plasma_ctDNA,SNV,Clinical_Bridging,BRAF V600E NSCLC (TF < 1% vs Tissue CTA),18,26,0,56,44,56,0,44,40.91,40.91,100.0
+PMC13416939,42391424,2026,FoundationOne Liquid CDx,Liquid_ctDNA_NGS,Plasma_ctDNA,SNV,Clinical_Bridging,BRAF V600E NSCLC (TF >= 1% vs Tissue CTA),30,6,0,43,36,43,0,36,83.33,83.33,100.0
+PMC13182812,42114035,2026,FoundationOne Liquid CDx,Liquid_ctDNA_NGS,Plasma_ctDNA,HRR_Composite,Clinical_Bridging,HRR/BRCA mCRPC vs Tissue F1CDx CTA,90,22,51,328,112,379,6,118,80.36,76.27,86.54
+PMC9271474,35525184,2022,Guardant360 / Plasma CGP,Liquid_ctDNA_NGS,Plasma_ctDNA,SNV,Clinical_Bridging,Guideline actionable mutations vs SOC tissue,72,10,16,57,82,73,0,82,87.8,87.8,78.08
+PMC9218556,35756755,2022,FoundationACT / Plasma NGS,Liquid_ctDNA_NGS,Plasma_ctDNA,Fusion_Rearrangement,Clinical_Bridging,ALK rearrangement (ALEX vs VENTANA ALK IHC),105,44,,,149,,0,149,70.47,70.47,
+PMC12163596,39887260,2025,Guardant360 vs ctDx-First,Liquid_ctDNA_NGS,Plasma_ctDNA,Fusion_Rearrangement,Cross_Assay,"RET fusion detection in ctDNA (GH360 vs ctDx, Table 1)",11,3,,,14,,0,14,78.57,78.57,
+PMC6502955,31037867,2019,cobas EGFR Mutation Test v2,Liquid_PCR_CDx,Plasma_ctDNA,SNV,Clinical_Bridging,EGFR plasma-only vs paired tissue (Han 2019),43,37,0,18,80,18,0,80,53.75,53.75,100.0
+PMC11736281,39815744,2025,cobas EGFR Mutation Test v2,Liquid_PCR_CDx,Plasma_ctDNA,SNV,Clinical_Bridging,"Activating EGFR plasma vs paired tissue NSCLC (TN=0, NPA N/E)",159,85,,,244,,0,244,65.16,65.16,
+PMC11736281,39815744,2025,cobas EGFR Mutation Test v2,Liquid_PCR_CDx,Plasma_ctDNA,SNV,Clinical_Bridging,EGFR T790M plasma vs paired tissue NSCLC,9,17,12,28,26,40,0,26,34.62,34.62,70.0
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,SNV,Analytical_Platform,Platform-wide SUBs vs evNGS,1111,39,334,242540,1150,242874,0,1150,96.61,96.61,99.86
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,Indel,Analytical_Platform,Platform-wide INDELs vs evNGS,171,34,41,41678,205,41719,0,205,83.41,83.41,99.9
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,CNV_Amplification,Analytical_Platform,CNA Amplifications vs evNGS,36,8,22,13878,44,13900,0,44,81.82,81.82,99.84
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,CNV_Amplification,Analytical_Platform,CNA Homozygous Deletions vs evNGS,15,2,16,13911,17,13927,0,17,88.24,88.24,99.89
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,Fusion_Rearrangement,Analytical_Platform,Platform-wide Rearrangements vs evNGS,14,3,6,8713,17,8719,0,17,82.35,82.35,99.93
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,SNV,Clinical_Bridging,BRAF V600E Melanoma vs cobas 4800,149,1,1,121,150,122,0,150,99.33,99.33,99.18
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,SNV,Clinical_Bridging,PIK3CA breast substitutions vs evNGS,53,0,0,48,53,48,0,53,100.0,100.0,100.0
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,Indel,Clinical_Bridging,MET exon 14 skipping NSCLC vs evNGS,49,0,1,118,49,119,0,49,100.0,100.0,99.16
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,Fusion_Rearrangement,Clinical_Bridging,FGFR2 fusions CCA vs evNGS,25,2,1,130,27,131,0,27,92.59,92.59,99.24
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,Fusion_Rearrangement,Clinical_Bridging,NTRK1/2/3 fusions pan-tumor (evNGS ref),64,10,4,510,74,514,0,74,86.49,86.49,99.22
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,HRR_Composite,Analytical_Platform,HRR gene SNVs vs evNGS,35,1,1,8243,36,8244,0,36,97.22,97.22,99.99
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,Indel,Analytical_Platform,HRR gene INDELs vs evNGS,75,6,2,17627,81,17629,0,81,92.59,92.59,99.99
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,MSI_TMB_HRD,Clinical_Bridging,TMB >= 10 mut/Mb Set A vs evWES,28,7,4,50,35,54,0,35,80.0,80.0,92.59
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,MSI_TMB_HRD,Clinical_Bridging,TMB >= 10 mut/Mb Set B vs evWES,23,1,17,88,24,105,0,24,95.83,95.83,83.81
+PMC13416939,42391424,2026,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,SNV,Clinical_Bridging,BRAF V600E NSCLC Tissue vs CTA,68,5,0,100,73,100,0,73,93.15,93.15,100.0
+PMC13212050,42211499,2026,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,Fusion_Rearrangement,Clinical_Bridging,RET fusions pan-tumor vs CTA (incl. 156 QNS),79,8,0,138,87,138,156,243,90.8,32.51,100.0
+PMC13212050,42211499,2026,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,Fusion_Rearrangement,Analytical_Platform,RET fusions pan-tumor vs evNGS,146,0,7,254,146,261,0,146,100.0,100.0,97.32
+PMC11401835,39277692,2024,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,MSI_TMB_HRD,Clinical_Bridging,FB-MSI-H pan-tumor vs PCR,91,1,5,167,92,172,0,92,98.91,98.91,97.09
+PMC11401835,39277692,2024,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,MSI_TMB_HRD,Clinical_Bridging,FB-MSI-H pan-tumor vs MMR IHC,48,5,1,225,53,226,0,53,90.57,90.57,99.56
+PMC12622852,41248118,2025,FoundationOne HRDsig,Tissue_NGS_CDx,FFPE_Tissue,MSI_TMB_HRD,Analytical_Platform,HRDsig pan-tumor vs ground truth,90,10,7,119,100,126,1,101,90.0,89.11,94.44
+PMC4879158,26984642,2016,cobas KRAS Mutation Test,Tissue_PCR_CDx,FFPE_Tissue,SNV,Clinical_Bridging,KRAS codons 12/13 CRC vs therascreen,139,10,9,248,149,257,0,149,93.29,93.29,96.5
+PMC4879158,26984642,2016,cobas KRAS Mutation Test,Tissue_PCR_CDx,FFPE_Tissue,SNV,Clinical_Bridging,KRAS codons 12/13 CRC vs Sanger,124,4,34,268,128,302,0,128,96.88,96.88,88.74
+PMC3394984,22713664,2012,cobas KRAS Mutation Test,Tissue_PCR_CDx,FFPE_Tissue,SNV,Clinical_Bridging,KRAS FFPE CRC vs Sanger,54,1,6,52,55,58,0,55,98.18,98.18,89.66
+PMC7339159,32304281,2020,therascreen FGFR RGQ RT-PCR,Tissue_PCR_CDx,FFPE_Tissue,Fusion_Rearrangement,Clinical_Bridging,FGFR2/3 alterations urothelial vs CTA,82,12,6,192,94,198,0,94,87.23,87.23,96.97
+PMC12487655,40991883,2025,VENTANA PD-L1 SP263 vs Dako 22C3,IHC_PDL1,FFPE_Tissue,IHC_Protein,Cross_Assay,PD-L1 TPS >= 50% NSCLC (22C3 vs SP263),324,68,24,352,392,376,0,392,82.65,82.65,93.62
+PMC10237432,37267266,2023,PD-L1 IHC 22C3 pharmDx,IHC_PDL1,FFPE_Tissue,IHC_Protein,Cross_Assay,PD-L1 CPS >= 10 ESCC,36,5,3,36,41,39,0,41,87.8,87.8,92.31
+PMC10237432,37267266,2023,PD-L1 IHC 22C3 pharmDx,IHC_PDL1,FFPE_Tissue,IHC_Protein,Cross_Assay,PD-L1 CPS >= 1 HNSCC,101,1,4,20,102,24,0,102,99.02,99.02,83.33
