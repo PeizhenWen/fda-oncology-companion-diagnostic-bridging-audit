@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # ==============================================================================
-# Final Independent Statistical Cross-Verification (R 4.5.3)
+# v3.2.1 Post-Arbitration Independent Statistical Cross-Verification (R 4.5.3)
 # Article 56 (P10): Pan-Cancer FDA Companion Diagnostics & Liquid Biopsy ctDNA NGS
 #
 # Independently verifies from structured JSON/CSV inputs (zero dual hardcoding):
@@ -278,6 +278,19 @@ itt_summary <- list(
   excl_ret_itt = fit_glmer_prop(conc_itt_noret, "tp", "itt_pos_denom", "pmcid")
 )
 
+# Study-level aggregated sensitivity (1 observation per study x specimen matrix across 17 genomic studies)
+st_agg <- aggregate(cbind(tp, fn) ~ pmcid + is_plasma, data = conc_gen, FUN = sum)
+st_agg$row_id <- factor(seq_len(nrow(st_agg)))
+m_st_agg <- glmer(
+  cbind(tp, fn) ~ is_plasma + (1 | row_id),
+  data = st_agg, family = binomial(link = "logit"),
+  control = glmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 100000))
+)
+s_st <- summary(m_st_agg)$coefficients
+b0_st <- s_st["(Intercept)", "Estimate"]
+b1_st <- s_st["is_plasma", "Estimate"]
+se1_st <- s_st["is_plasma", "Std. Error"]
+
 out$tier1_glmm <- list(
   n_total_strata = nrow(conc),
   n_genomic_strata = nrow(conc_gen),
@@ -291,6 +304,18 @@ out$tier1_glmm <- list(
     delta_ppa_pp = (inv_logit(b_int + b_pl) - inv_logit(b_int)) * 100,
     singular = isSingular(m_ppa_spec, tol = 1e-4),
     converged = is.null(m_ppa_spec@optinfo$conv$lme4$messages)
+  ),
+  study_level_aggregated_sensitivity = list(
+    n_study_matrix_units = nrow(st_agg),
+    n_unique_genomic_studies = length(unique(st_agg$pmcid)),
+    tissue_pred_pct = inv_logit(b0_st) * 100,
+    plasma_pred_pct = inv_logit(b0_st + b1_st) * 100,
+    or = exp(b1_st),
+    ci_low = exp(b1_st - 1.96 * se1_st),
+    ci_high = exp(b1_st + 1.96 * se1_st),
+    p = as.numeric(s_st["is_plasma", "Pr(>|z|)"]),
+    singular = isSingular(m_st_agg, tol = 1e-4),
+    converged = is.null(m_st_agg@optinfo$conv$lme4$messages)
   ),
   exploratory_plasma_vs_tissue_npa = list(
     log_or = s_npa["is_plasma", "Estimate"],
@@ -473,6 +498,7 @@ ivd_sw_fda <- as.integer(ivd_cal$ivd_software_recalls)
 ivd_tot <- as.integer(ivd_cal$ivd_total_recalls)
 
 ft_sw_ivd <- fisher.test(matrix(c(pqp_sw_fda, pqp_tot - pqp_sw_fda, ivd_sw_fda, ivd_tot - ivd_sw_fda), nrow = 2))
+ft_sw_ivd_disj <- fisher.test(matrix(c(pqp_sw_fda, pqp_tot - pqp_sw_fda, ivd_sw_fda - pqp_sw_fda, (ivd_tot - pqp_tot) - (ivd_sw_fda - pqp_sw_fda)), nrow = 2))
 ft_sw_nonngs <- fisher.test(matrix(c(pqp_sw_fda, pqp_tot - pqp_sw_fda, non_sw_fda, non_tot - non_sw_fda), nrow = 2))
 
 pqp_bio <- sum(rec_adj$product_code == "PQP" & rec_adj$is_bioinf_software == 1)
@@ -480,15 +506,44 @@ non_bio <- sum(rec_adj$product_code != "PQP" & rec_adj$is_bioinf_software == 1)
 ft_bio_cdx <- fisher.test(matrix(c(pqp_bio, pqp_tot - pqp_bio, non_bio, non_tot - non_bio), nrow = 2))
 
 rec_uniq <- rec_adj[!duplicated(rec_adj$res_event_number), ]
+pqp_u_fda <- sum(rec_uniq$product_code == "PQP" & rec_uniq$fda_official_software == 1)
+non_u_fda <- sum(rec_uniq$product_code != "PQP" & rec_uniq$fda_official_software == 1)
 pqp_u_bio <- sum(rec_uniq$product_code == "PQP" & rec_uniq$is_bioinf_software == 1)
 pqp_u_tot <- sum(rec_uniq$product_code == "PQP")
 non_u_bio <- sum(rec_uniq$product_code != "PQP" & rec_uniq$is_bioinf_software == 1)
 non_u_tot <- sum(rec_uniq$product_code != "PQP")
+ft_sw_uniq <- fisher.test(matrix(c(pqp_u_fda, pqp_u_tot - pqp_u_fda, non_u_fda, non_u_tot - non_u_fda), nrow = 2))
 ft_bio_uniq <- fisher.test(matrix(c(pqp_u_bio, pqp_u_tot - pqp_u_bio, non_u_bio, non_u_tot - non_u_bio), nrow = 2))
+
+# Unique-event posting lag sensitivity (n=23 dated unique FDA events)
+rec_lag <- rec_adj[!is.na(rec_adj$official_post_lag_days) & rec_adj$official_post_lag_days != "", ]
+rec_lag$lag_num <- as.numeric(rec_lag$official_post_lag_days)
+ev_lag <- aggregate(lag_num ~ res_event_number + product_code, data = rec_lag, FUN = function(x) x[1])
+ev_lag_pqp <- ev_lag$lag_num[ev_lag$product_code == "PQP"]
+ev_lag_non <- ev_lag$lag_num[ev_lag$product_code != "PQP"]
+wt_lag_ev <- suppressWarnings(wilcox.test(ev_lag_pqp, ev_lag_non))
+out$tier2_all_eligible_pma_survival$posting_lag_unique_events <- list(
+  n_events = nrow(ev_lag),
+  median_days = median(ev_lag$lag_num),
+  iqr_low = as.numeric(quantile(ev_lag$lag_num, 0.25)),
+  iqr_high = as.numeric(quantile(ev_lag$lag_num, 0.75)),
+  max_days = max(ev_lag$lag_num),
+  pqp_n = length(ev_lag_pqp),
+  pqp_median_days = median(ev_lag_pqp),
+  pqp_iqr_low = as.numeric(quantile(ev_lag_pqp, 0.25)),
+  pqp_iqr_high = as.numeric(quantile(ev_lag_pqp, 0.75)),
+  nonpqp_n = length(ev_lag_non),
+  nonpqp_median_days = median(ev_lag_non),
+  nonpqp_iqr_low = as.numeric(quantile(ev_lag_non, 0.25)),
+  nonpqp_iqr_high = as.numeric(quantile(ev_lag_non, 0.75)),
+  wilcox_p = as.numeric(wt_lag_ev$p.value)
+)
 
 ivd_maude <- as.numeric(ivd_cal$ivd_total_maude)
 pt_bs_all <- poisson.test(c(nrow(maude_adj), round(ivd_maude)), T = c(nrow(rec_adj), ivd_tot))
 pqp_maude <- sum(maude_adj$product_code == "PQP")
+pqp_maude_excl_noise <- sum(maude_adj$product_code == "PQP" & maude_adj$rule_engine_a != "Non_CDx_or_Query_Noise")
+all14_maude_excl_noise <- sum(maude_adj$rule_engine_a != "Non_CDx_or_Query_Noise")
 pt_bs_pqp <- poisson.test(c(pqp_maude, round(ivd_maude)), T = c(pqp_tot, ivd_tot))
 
 ngs3_maude <- sum(maude_adj$product_code %in% c("PQP", "OWD", "PZM"))
@@ -501,9 +556,19 @@ out$tier3_calibration <- list(
     or = as.numeric(ft_sw_ivd$estimate), ci_low = as.numeric(ft_sw_ivd$conf.int[1]),
     ci_high = as.numeric(ft_sw_ivd$conf.int[2]), p = as.numeric(ft_sw_ivd$p.value)
   ),
+  fisher_pqp_fda_software_vs_ivd_disjoint = list(
+    pqp_sw = pqp_sw_fda, pqp_n = pqp_tot,
+    ivd_nonpqp_sw = ivd_sw_fda - pqp_sw_fda, ivd_nonpqp_n = ivd_tot - pqp_tot,
+    or = as.numeric(ft_sw_ivd_disj$estimate), ci_low = as.numeric(ft_sw_ivd_disj$conf.int[1]),
+    ci_high = as.numeric(ft_sw_ivd_disj$conf.int[2]), p = as.numeric(ft_sw_ivd_disj$p.value)
+  ),
   fisher_pqp_fda_software_vs_nonngs_oncology47 = list(
     pqp_sw = pqp_sw_fda, pqp_n = pqp_tot, non_sw = non_sw_fda, non_n = non_tot,
     p = as.numeric(ft_sw_nonngs$p.value)
+  ),
+  fisher_pqp_fda_software_vs_nonngs_unique35 = list(
+    pqp_u_sw = pqp_u_fda, pqp_u_n = pqp_u_tot, non_u_sw = non_u_fda, non_u_n = non_u_tot,
+    p = as.numeric(ft_sw_uniq$p.value)
   ),
   fisher_pqp_bioinf_vs_nonngs_oncology47 = list(
     pqp_bio = pqp_bio, pqp_n = pqp_tot, non_bio = non_bio, non_n = non_tot,
@@ -533,7 +598,9 @@ out$tier3_calibration <- list(
     ci_high = as.numeric(pt_bs_ngs3$conf.int[2]), p = as.numeric(pt_bs_ngs3$p.value)
   ),
   garwood_cdx_all14_density = as.list(garwood_ci(nrow(maude_adj), nrow(rec_adj))),
-  garwood_pqp_density = as.list(garwood_ci(pqp_maude, pqp_tot))
+  garwood_cdx_all14_density_excl_noise = as.list(garwood_ci(all14_maude_excl_noise, nrow(rec_adj))),
+  garwood_pqp_density = as.list(garwood_ci(pqp_maude, pqp_tot)),
+  garwood_pqp_density_excl_noise = as.list(garwood_ci(pqp_maude_excl_noise, pqp_tot))
 )
 
 # ------------------------------------------------------------------------------
@@ -548,4 +615,4 @@ out$algorithmic_rule_agreement <- list(
 write_json(out, file.path(res_dir, "r_crossverify_p10.json"), auto_unbox = TRUE, pretty = TRUE, digits = 8)
 si <- capture.output(sessionInfo())
 writeLines(si, file.path(ver_dir, "r_session_info.txt"))
-cat("R 4.5.3 final cross-verification complete -> r_crossverify_p10.json\n")
+cat("R 4.5.3 v3.2.1 post-arbitration cross-verification complete -> r_crossverify_p10.json\n")

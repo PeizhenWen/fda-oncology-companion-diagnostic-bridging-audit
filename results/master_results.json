@@ -1,6 +1,7 @@
 {
-  "article": "fda-oncology-companion-diagnostic-bridging-audit",
-  "generated_at_utc": "2026-12-25T01:16:26Z",
+  "article": "Article 56 (P10)",
+  "version": "v3.2.1",
+  "generated_at_utc": "2026-12-26T06:08:41Z",
   "disjoint_14_codes": [
     "PQP",
     "OWD",
@@ -944,6 +945,18 @@
       "singular": false,
       "converged": true
     },
+    "study_level_aggregated_sensitivity": {
+      "n_study_matrix_units": 18,
+      "n_unique_genomic_studies": 17,
+      "tissue_pred_pct": 94.37415017,
+      "plasma_pred_pct": 76.62328936,
+      "or": 0.19539456,
+      "ci_low": 0.10292981,
+      "ci_high": 0.37092302,
+      "p": 5.95553277e-07,
+      "singular": false,
+      "converged": true
+    },
     "exploratory_plasma_vs_tissue_npa": {
       "log_or": 0.34012915,
       "or": 1.40512905,
@@ -1872,6 +1885,22 @@
         "ci_low": 0.10969518,
         "ci_high": 7.45125377,
         "p": 0.93
+      },
+      "posting_lag_unique_events": {
+        "n_events": 23,
+        "median_days": 53,
+        "iqr_low": 33.5,
+        "iqr_high": 137,
+        "max_days": 1109,
+        "pqp_n": 10,
+        "pqp_median_days": 59,
+        "pqp_iqr_low": 37.25,
+        "pqp_iqr_high": 279.25,
+        "nonpqp_n": 13,
+        "nonpqp_median_days": 49,
+        "nonpqp_iqr_low": 34,
+        "nonpqp_iqr_high": 94,
+        "wilcox_p": 0.47528561
       }
     },
     "recall_taxonomy_counts_47": {
@@ -1945,6 +1974,22 @@
       "pqp_median_days": 65.0,
       "pqp_max_days": 1109,
       "nonpqp_median_days": 35.0,
+      "unique_events": {
+        "n_events": 23,
+        "median_days": 53,
+        "iqr_low": 33.5,
+        "iqr_high": 137,
+        "max_days": 1109,
+        "pqp_n": 10,
+        "pqp_median_days": 59,
+        "pqp_iqr_low": 37.25,
+        "pqp_iqr_high": 279.25,
+        "nonpqp_n": 13,
+        "nonpqp_median_days": 49,
+        "nonpqp_iqr_low": 34,
+        "nonpqp_iqr_high": 94,
+        "wilcox_p": 0.47528561
+      },
       "top_delayed_recalls": [
         {
           "res_event_number": "97854",
@@ -2092,12 +2137,29 @@
         "ci_high": 8.19348356,
         "p": 0.06217787
       },
+      "fisher_pqp_fda_software_vs_ivd_disjoint": {
+        "pqp_sw": 5,
+        "pqp_n": 18,
+        "ivd_nonpqp_sw": 818,
+        "ivd_nonpqp_n": 6653,
+        "or": 2.74296979,
+        "ci_low": 0.76362326,
+        "ci_high": 8.22537254,
+        "p": 0.06143084
+      },
       "fisher_pqp_fda_software_vs_nonngs_oncology47": {
         "pqp_sw": 5,
         "pqp_n": 18,
         "non_sw": 0,
         "non_n": 29,
         "p": 0.00558562
+      },
+      "fisher_pqp_fda_software_vs_nonngs_unique35": {
+        "pqp_u_sw": 5,
+        "pqp_u_n": 14,
+        "non_u_sw": 0,
+        "non_u_n": 21,
+        "p": 0.00616698
       },
       "fisher_pqp_bioinf_vs_nonngs_oncology47": {
         "pqp_bio": 11,
@@ -2147,10 +2209,20 @@
         "ci_low": 4.62030974,
         "ci_high": 5.95322364
       },
+      "garwood_cdx_all14_density_excl_noise": {
+        "est": 5.19148936,
+        "ci_low": 4.56047355,
+        "ci_high": 5.88540822
+      },
       "garwood_pqp_density": {
         "est": 0.77777778,
         "ci_low": 0.42521835,
         "ci_high": 1.30497895
+      },
+      "garwood_pqp_density_excl_noise": {
+        "est": 0.61111111,
+        "ci_low": 0.30506446,
+        "ci_high": 1.09344658
       }
     },
     "maude_taxonomy_counts": {
@@ -2226,9 +2298,9 @@
     }
   },
   "python_r_parity_verification": {
-    "checks_passed": 23,
-    "checks_total": 23,
-    "max_abs_diff": 4.759734828496676e-09,
+    "checks_passed": 27,
+    "checks_total": 27,
+    "max_abs_diff": 4.90625411131429e-09,
     "details": [
       {
         "metric": "profound_evaluable_ppa_ci_low",
@@ -2327,10 +2399,22 @@
         "abs_diff": 3.006364594770883e-09
       },
       {
+        "metric": "fisher_pqp_sw_vs_ivd_disjoint_p",
+        "python": 0.06143084490625411,
+        "r": 0.06143084,
+        "abs_diff": 4.90625411131429e-09
+      },
+      {
         "metric": "fisher_pqp_sw_vs_nonngs_p",
         "python": 0.005585619767148498,
         "r": 0.00558562,
         "abs_diff": 2.3285150196894477e-10
+      },
+      {
+        "metric": "fisher_pqp_sw_vs_nonngs_35_p",
+        "python": 0.00616698292220114,
+        "r": 0.00616698,
+        "abs_diff": 2.9222011399196446e-09
       },
       {
         "metric": "fisher_pqp_bioinf_vs_nonngs_47_p",
@@ -2367,6 +2451,18 @@
         "python": 1.3049789512130878,
         "r": 1.30497895,
         "abs_diff": 1.2130878523919364e-09
+      },
+      {
+        "metric": "garwood_pqp_excl_noise_ci_low",
+        "python": 0.305064464846491,
+        "r": 0.30506446,
+        "abs_diff": 4.8464910418211105e-09
+      },
+      {
+        "metric": "garwood_pqp_excl_noise_ci_high",
+        "python": 1.0934465840723309,
+        "r": 1.09344658,
+        "abs_diff": 4.072330916926603e-09
       }
     ]
   },
@@ -2393,12 +2489,12 @@
       "name": "FDA P200016 PROfound Table 23: ITT Tissue-Positive Yield (111/245)",
       "estimate": "45.3% (39.0%–51.8%)",
       "p": null,
-      "direction": "Δ −34.6 pp"
+      "direction": "Δ −34.5 pp"
     },
     {
       "spec": 4,
       "domain": "Matched Clinical Cohort",
-      "name": "PHAROS BRAF V600E NSCLC: Tumor Fraction < 1% vs >= 1% PPA (18/44 vs 30/36)",
+      "name": "PHAROS BRAF V600E NSCLC: Tumor Fraction < 1% vs >= 1% PPA (18/44 vs 30/36; 1 indeterminate TF excluded from TF strata)",
       "estimate": "40.9% vs 83.3% (Δ −42.4 pp)",
       "p": 0.0001905627167401304,
       "direction": "Consistent"
@@ -2406,16 +2502,16 @@
     {
       "spec": 5,
       "domain": "Paired QNS Attrition",
-      "name": "Per-Protocol vs Intention-to-Test QNS-Adjusted PPA (6 cohorts incl. BEACON; excl. RET k=5: 79.6% → 72.6%)",
-      "estimate": "PP 81.8% → ITT 66.6%",
+      "name": "Per-Protocol vs Intention-to-Test QNS-Adjusted Sensitivity (6 cohorts incl. BEACON; crude 80.8% → 63.2%; excl. RET k=5: 79.6% → 72.6%)",
+      "estimate": "GLMM PP 81.8% → ITT 66.6%",
       "p": null,
       "direction": "Consistent"
     },
     {
       "spec": 6,
       "domain": "Exploratory Cross-Study GLMM",
-      "name": "Exploratory GLMM: Plasma ctDNA vs FFPE Tissue PPA (40 unmatched genomic strata)",
-      "estimate": "OR 0.20 (79.3% vs 95.1%)",
+      "name": "Exploratory GLMM: Plasma ctDNA vs FFPE Tissue PPA (40 unmatched genomic strata across 17 studies; study-aggregated sensitivity n=18 units)",
+      "estimate": "Meta-reg OR 0.20 (79.3% vs 95.1%); study-level OR 0.20 (76.6% vs 94.4%)",
       "p": 0.00044478,
       "direction": "Exploratory"
     },
@@ -2438,7 +2534,7 @@
     {
       "spec": 9,
       "domain": "All-64-PMA Active Recall Incidence",
-      "name": "PRIMARY Withdrawal-Censored Exact Poisson IRR: PQP (16/76.89 py) vs Non-PQP (16/503.97 py) Unique PMA-Linked Events",
+      "name": "PRIMARY Withdrawal-Censored Exact Poisson IRR: PQP (16/76.89 py) vs 47 Non-PQP PMAs (16/503.97 py) Unique PMA-Event Pairs (32 pairs from 29 FDA events)",
       "estimate": "IRR 6.55 (exact 3.07–14.00; cluster-robust 2.14–20.04)",
       "p": 6.409341664602283e-07,
       "direction": "Primary"
@@ -2501,34 +2597,34 @@
     },
     {
       "spec": 17,
-      "domain": "All-64-PMA Competing Risks",
-      "name": "Fine–Gray Subdistribution Hazard: Bioinformatics/Analytical First Recall (Cause 1, Converged)",
-      "estimate": "sHR 2.13 (0.66–6.83)",
+      "domain": "All-64-PMA First-Recall & Competing Risks",
+      "name": "First-Recall Cox (Any Recall) and Fine–Gray Cause 1 (Bioinformatics/Analytical First Recall vs Cause 2 Reagent/Labeling)",
+      "estimate": "Cox HR 1.93 (0.68–5.48, P=0.22); Fine–Gray Cause 1 sHR 2.13 (0.66–6.83)",
       "p": 0.21,
-      "direction": "Consistent"
+      "direction": "Inconclusive"
     },
     {
       "spec": 18,
       "domain": "Software Failure Calibration",
-      "name": "FDA Structured Software Root Cause: PQP (5/18) vs Non-NGS CDx (0/29) & 6,671 IVDs (823/6,671)",
-      "estimate": "27.8% vs 0.0% (P=0.0056) & vs 12.3% IVD (OR 2.73, P=0.0622)",
-      "p": 0.06217786699363541,
+      "name": "FDA Structured Software Root Cause: PQP (5/18 rec.; 5/14 ev.) vs Non-PQP CDx (0/29 rec.; 0/21 ev.) & Disjoint Non-PQP IVDs (818/6,653)",
+      "estimate": "27.8% rec. / 35.7% ev. vs 0% (both P=.006); vs 12.3% disjoint IVDs (OR 2.74, P=.06)",
+      "p": 0.00616698292220114,
       "direction": "Consistent"
     },
     {
       "spec": 19,
       "domain": "Software Failure Calibration",
-      "name": "Expanded Rule Engine A Bioinformatics/Reporting-Software Share: PQP (11/18) vs Non-NGS (0/29)",
-      "estimate": "11/18 (61.1%) vs 0/29 (0.0%); 6 of 11 FDA 'Under Investigation'/'Other'",
-      "p": 1.8271663236790108e-06,
+      "name": "Expanded Classifier A Reporting-Pipeline/Software Share: PQP (11/18 rec.; 10/14 ev.) vs Non-PQP (0/29 rec.; 0/21 ev.)",
+      "estimate": "Records: 11/18 (61.1%) vs 0/29 (P < .001); Unique events: 10/14 (71.4%) vs 0/21 (P < .001); 9/10 PQP events involve P170019",
+      "p": 5.452681628825056e-06,
       "direction": "Consistent"
     },
     {
       "spec": 20,
       "domain": "Descriptive MAUDE Audit",
-      "name": "MAUDE/Recall Density: All-14 CDx, PQP, and 3-Code NGS/Somatic PCR (PQP+OWD+PZM) vs IVD",
-      "estimate": "All-14: 5.26; PQP: 0.78; 3-Code: 163/31=5.26 vs IVD 759.6",
-      "p": 1e-323,
+      "name": "MAUDE/Recall Density (Descriptive, Unadjusted for Test Volume): All-14, PQP Raw vs Noise-Excluded, and 3-Code Subset vs Nationwide IVD",
+      "estimate": "All-14: 5.26 (excl. noise 5.19); PQP raw: 0.78 (excl. 3 noise: 0.61 [11/18]); 3-Code: 163/31=5.26 vs IVD 759.6",
+      "p": null,
       "direction": "Descriptive"
     }
   ],

@@ -68,6 +68,18 @@
       "singular": false,
       "converged": true
     },
+    "study_level_aggregated_sensitivity": {
+      "n_study_matrix_units": 18,
+      "n_unique_genomic_studies": 17,
+      "tissue_pred_pct": 94.37415017,
+      "plasma_pred_pct": 76.62328936,
+      "or": 0.19539456,
+      "ci_low": 0.10292981,
+      "ci_high": 0.37092302,
+      "p": 5.95553277e-07,
+      "singular": false,
+      "converged": true
+    },
     "exploratory_plasma_vs_tissue_npa": {
       "log_or": 0.34012915,
       "or": 1.40512905,
@@ -122,7 +134,7 @@
         "or": 0.1384883,
         "ci_low": 0.05186818,
         "ci_high": 0.36976443,
-        "p": 7.961e-05
+        "p": 0.00007961
       }
     },
     "by_specimen": {
@@ -789,6 +801,22 @@
       "ci_low": 0.10969518,
       "ci_high": 7.45125377,
       "p": 0.93
+    },
+    "posting_lag_unique_events": {
+      "n_events": 23,
+      "median_days": 53,
+      "iqr_low": 33.5,
+      "iqr_high": 137,
+      "max_days": 1109,
+      "pqp_n": 10,
+      "pqp_median_days": 59,
+      "pqp_iqr_low": 37.25,
+      "pqp_iqr_high": 279.25,
+      "nonpqp_n": 13,
+      "nonpqp_median_days": 49,
+      "nonpqp_iqr_low": 34,
+      "nonpqp_iqr_high": 94,
+      "wilcox_p": 0.47528561
     }
   },
   "tier3_calibration": {
@@ -802,12 +830,29 @@
       "ci_high": 8.19348356,
       "p": 0.06217787
     },
+    "fisher_pqp_fda_software_vs_ivd_disjoint": {
+      "pqp_sw": 5,
+      "pqp_n": 18,
+      "ivd_nonpqp_sw": 818,
+      "ivd_nonpqp_n": 6653,
+      "or": 2.74296979,
+      "ci_low": 0.76362326,
+      "ci_high": 8.22537254,
+      "p": 0.06143084
+    },
     "fisher_pqp_fda_software_vs_nonngs_oncology47": {
       "pqp_sw": 5,
       "pqp_n": 18,
       "non_sw": 0,
       "non_n": 29,
       "p": 0.00558562
+    },
+    "fisher_pqp_fda_software_vs_nonngs_unique35": {
+      "pqp_u_sw": 5,
+      "pqp_u_n": 14,
+      "non_u_sw": 0,
+      "non_u_n": 21,
+      "p": 0.00616698
     },
     "fisher_pqp_bioinf_vs_nonngs_oncology47": {
       "pqp_bio": 11,
@@ -830,7 +875,7 @@
       "rate_ratio": 0.00691849,
       "ci_low": 0.0060825,
       "ci_high": 0.00783728,
-      "p": 1e-323
+      "p": 9.88131292e-324
     },
     "maude_density_pqp_vs_ivd": {
       "pqp_density": 0.77777778,
@@ -839,7 +884,7 @@
       "rate_ratio": 0.00102392,
       "ci_low": 0.00055979,
       "ci_high": 0.00171797,
-      "p": 1e-323
+      "p": 9.88131292e-324
     },
     "maude_density_ngs3_vs_ivd": {
       "ngs3_maude": 163,
@@ -850,17 +895,27 @@
       "rate_ratio": 0.0069221,
       "ci_low": 0.00590021,
       "ci_high": 0.00807013,
-      "p": 1e-323
+      "p": 9.88131292e-324
     },
     "garwood_cdx_all14_density": {
       "est": 5.25531915,
       "ci_low": 4.62030974,
       "ci_high": 5.95322364
     },
+    "garwood_cdx_all14_density_excl_noise": {
+      "est": 5.19148936,
+      "ci_low": 4.56047355,
+      "ci_high": 5.88540822
+    },
     "garwood_pqp_density": {
       "est": 0.77777778,
       "ci_low": 0.42521835,
       "ci_high": 1.30497895
+    },
+    "garwood_pqp_density_excl_noise": {
+      "est": 0.61111111,
+      "ci_low": 0.30506446,
+      "ci_high": 1.09344658
     }
   },
   "algorithmic_rule_agreement": {

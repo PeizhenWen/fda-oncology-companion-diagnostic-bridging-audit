@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Final Dual-Engine Master Statistical Analysis — Article 56 (P10)
+v3.2.1 Post-Arbitration Dual-Engine Master Statistical Analysis — Article 56 (P10)
 Pan-Cancer FDA Companion Diagnostics (CDx) & Liquid Biopsy ctDNA NGS Audit (1997-2026)
 
 100% REAL SHA-256 LOCKED PUBLIC DATA (Zero fabricated counts, zero WAF bypass):
@@ -1065,7 +1065,7 @@ def main():
     # 6. Execute Independent R 4.5.3 Cross-Verification Script!
     print("[5/7] Running independent R 4.5.3 dual-engine verification (02b_r_p10_crossverify.R)...")
     env_r = os.environ.copy()
-    env_r["R_LIBS_USER"] = os.environ.get("R_LIBS_USER", "")
+    env_r["R_LIBS_USER"] = "."
     r_cmd = ["/opt/homebrew/bin/Rscript", str(BASE_DIR / "_WORK/02_code/02b_r_p10_crossverify.R"), str(RES_DIR), str(VER_DIR)]
     r_out = subprocess.run(r_cmd, env=env_r, capture_output=True, text=True, check=True)
     print("  R stdout:", r_out.stdout.strip())
@@ -1136,18 +1136,24 @@ def main():
     pqp_n = int((rec_df["product_code"] == "PQP").sum())
     non_n = int((rec_df["product_code"] != "PQP").sum())
     py_ft_sw_ivd = stats.fisher_exact([[pqp_sw_fda, pqp_n - pqp_sw_fda], [ivd_sw_recalls, ivd_tot_recalls - ivd_sw_recalls]])
+    py_ft_sw_ivd_disj = stats.fisher_exact([[pqp_sw_fda, pqp_n - pqp_sw_fda], [ivd_sw_recalls - pqp_sw_fda, (ivd_tot_recalls - pqp_n) - (ivd_sw_recalls - pqp_sw_fda)]])
     py_ft_sw_nonngs = stats.fisher_exact([[pqp_sw_fda, pqp_n - pqp_sw_fda], [non_sw_fda, non_n - non_sw_fda]])
     pqp_bio = int(((rec_df["product_code"] == "PQP") & (rec_df["is_bioinf_software"] == 1)).sum())
     non_bio = int(((rec_df["product_code"] != "PQP") & (rec_df["is_bioinf_software"] == 1)).sum())
     py_ft_bio_cdx = stats.fisher_exact([[pqp_bio, pqp_n - pqp_bio], [non_bio, non_n - non_bio]])
+    pqp_ufda = int(((rec_uniq_df["product_code"] == "PQP") & (rec_uniq_df["fda_official_software"] == 1)).sum())
+    non_ufda = int(((rec_uniq_df["product_code"] != "PQP") & (rec_uniq_df["fda_official_software"] == 1)).sum())
     pqp_ubio = int(((rec_uniq_df["product_code"] == "PQP") & (rec_uniq_df["is_bioinf_software"] == 1)).sum())
     pqp_un = int((rec_uniq_df["product_code"] == "PQP").sum())
     non_ubio = int(((rec_uniq_df["product_code"] != "PQP") & (rec_uniq_df["is_bioinf_software"] == 1)).sum())
     non_un = int((rec_uniq_df["product_code"] != "PQP").sum())
+    py_ft_sw_uniq = stats.fisher_exact([[pqp_ufda, pqp_un - pqp_ufda], [non_ufda, non_un - non_ufda]])
     py_ft_bio_uniq = stats.fisher_exact([[pqp_ubio, pqp_un - pqp_ubio], [non_ubio, non_un - non_ubio]])
 
     py_garwood_all14 = garwood_ci(len(maude_df), len(rec_df))
     py_garwood_pqp = garwood_ci(int((maude_df["product_code"] == "PQP").sum()), pqp_n)
+    pqp_maude_excl_noise_n = int(((maude_df["product_code"] == "PQP") & (maude_df["rule_engine_a"] != "Non_CDx_or_Query_Noise")).sum())
+    py_garwood_pqp_excl_noise = garwood_ci(pqp_maude_excl_noise_n, pqp_n)
 
     r_s2 = r_res["tier2_all_eligible_pma_survival"]
     r_pf = r_res["profound_p200016_table23"]
@@ -1168,13 +1174,17 @@ def main():
         ("irr_admin_unique_events", py_irr_adm_uniq["irr"], r_s2["exact_poisson_irr_admin_unique_events"]["irr"]),
         ("irr_active_any_ngs_incl_p190014", py_irr_anyngs_uniq["irr"], r_s2["exact_poisson_irr_active_any_ngs_incl_p190014"]["irr"]),
         ("fisher_pqp_sw_vs_ivd_p", float(py_ft_sw_ivd[1]), r_res["tier3_calibration"]["fisher_pqp_fda_software_vs_ivd"]["p"]),
+        ("fisher_pqp_sw_vs_ivd_disjoint_p", float(py_ft_sw_ivd_disj[1]), r_res["tier3_calibration"]["fisher_pqp_fda_software_vs_ivd_disjoint"]["p"]),
         ("fisher_pqp_sw_vs_nonngs_p", float(py_ft_sw_nonngs[1]), r_res["tier3_calibration"]["fisher_pqp_fda_software_vs_nonngs_oncology47"]["p"]),
+        ("fisher_pqp_sw_vs_nonngs_35_p", float(py_ft_sw_uniq[1]), r_res["tier3_calibration"]["fisher_pqp_fda_software_vs_nonngs_unique35"]["p"]),
         ("fisher_pqp_bioinf_vs_nonngs_47_p", float(py_ft_bio_cdx[1]), r_res["tier3_calibration"]["fisher_pqp_bioinf_vs_nonngs_oncology47"]["p"]),
         ("fisher_pqp_bioinf_vs_nonngs_35_p", float(py_ft_bio_uniq[1]), r_res["tier3_calibration"]["fisher_pqp_bioinf_vs_nonngs_unique35"]["p"]),
         ("garwood_all14_density_ci_low", py_garwood_all14["ci_low"], r_res["tier3_calibration"]["garwood_cdx_all14_density"]["ci_low"]),
         ("garwood_all14_density_ci_high", py_garwood_all14["ci_high"], r_res["tier3_calibration"]["garwood_cdx_all14_density"]["ci_high"]),
         ("garwood_pqp_density_ci_low", py_garwood_pqp["ci_low"], r_res["tier3_calibration"]["garwood_pqp_density"]["ci_low"]),
         ("garwood_pqp_density_ci_high", py_garwood_pqp["ci_high"], r_res["tier3_calibration"]["garwood_pqp_density"]["ci_high"]),
+        ("garwood_pqp_excl_noise_ci_low", py_garwood_pqp_excl_noise["ci_low"], r_res["tier3_calibration"]["garwood_pqp_density_excl_noise"]["ci_low"]),
+        ("garwood_pqp_excl_noise_ci_high", py_garwood_pqp_excl_noise["ci_high"], r_res["tier3_calibration"]["garwood_pqp_density_excl_noise"]["ci_high"]),
     ]
     parity_records = []
     max_delta = 0.0
@@ -1336,17 +1346,19 @@ def main():
     lag_days_arr = [x["lag_days"] for x in fda_internal_lags]
     lag_pqp_arr = [x["lag_days"] for x in fda_internal_lags if x["product_code"] == "PQP"]
     lag_non_arr = [x["lag_days"] for x in fda_internal_lags if x["product_code"] != "PQP"]
+    lag_ev_r = r_s2["posting_lag_unique_events"]
+    st_agg_r = t1["study_level_aggregated_sensitivity"]
 
     sensitivity_matrix = [
         {"spec": 1, "domain": "Matched Bridging Anchor", "name": "FDA P200016 PROfound Table 23: Evaluable PPA (111/139)", "estimate": f"{profound_py['evaluable_ppa']['pct']:.1f}% ({profound_py['evaluable_ppa']['ci_low']:.1f}%–{profound_py['evaluable_ppa']['ci_high']:.1f}%)", "p": None, "direction": "Matched Anchor"},
         {"spec": 2, "domain": "Matched Bridging Anchor", "name": "FDA P200016 PROfound Table 23: Tested PPA incl. 42 test failures (111/181)", "estimate": f"{profound_py['tested_ppa']['pct']:.1f}% ({profound_py['tested_ppa']['ci_low']:.1f}%–{profound_py['tested_ppa']['ci_high']:.1f}%)", "p": None, "direction": "Δ −18.5 pp"},
-        {"spec": 3, "domain": "Matched Bridging Anchor", "name": "FDA P200016 PROfound Table 23: ITT Tissue-Positive Yield (111/245)", "estimate": f"{profound_py['itt_tissue_pos_ppa']['pct']:.1f}% ({profound_py['itt_tissue_pos_ppa']['ci_low']:.1f}%–{profound_py['itt_tissue_pos_ppa']['ci_high']:.1f}%)", "p": None, "direction": "Δ −34.6 pp"},
-        {"spec": 4, "domain": "Matched Clinical Cohort", "name": "PHAROS BRAF V600E NSCLC: Tumor Fraction < 1% vs >= 1% PPA (18/44 vs 30/36)", "estimate": "40.9% vs 83.3% (Δ −42.4 pp)", "p": clin_anchor["pmc13416939_braf_nsclc_orr"]["tf_lt1_vs_ge1_fisher_p"], "direction": "Consistent"},
-        {"spec": 5, "domain": "Paired QNS Attrition", "name": f"Per-Protocol vs Intention-to-Test QNS-Adjusted PPA (6 cohorts incl. BEACON; excl. RET k=5: {t1['itt_qns_attrition']['excl_ret_pp']['pooled_pct']:.1f}% → {t1['itt_qns_attrition']['excl_ret_itt']['pooled_pct']:.1f}%)", "estimate": f"PP {t1['itt_qns_attrition']['pp_pooled']['pooled_pct']:.1f}% → ITT {t1['itt_qns_attrition']['itt_pooled']['pooled_pct']:.1f}%", "p": None, "direction": "Consistent"},
-        {"spec": 6, "domain": "Exploratory Cross-Study GLMM", "name": "Exploratory GLMM: Plasma ctDNA vs FFPE Tissue PPA (40 unmatched genomic strata)", "estimate": f"OR {t1['exploratory_plasma_vs_tissue_ppa']['or']:.2f} ({t1['exploratory_plasma_vs_tissue_ppa']['plasma_pred_pct']:.1f}% vs {t1['exploratory_plasma_vs_tissue_ppa']['tissue_pred_pct']:.1f}%)", "p": t1["exploratory_plasma_vs_tissue_ppa"]["wald_p"], "direction": "Exploratory"},
+        {"spec": 3, "domain": "Matched Bridging Anchor", "name": "FDA P200016 PROfound Table 23: ITT Tissue-Positive Yield (111/245)", "estimate": f"{profound_py['itt_tissue_pos_ppa']['pct']:.1f}% ({profound_py['itt_tissue_pos_ppa']['ci_low']:.1f}%–{profound_py['itt_tissue_pos_ppa']['ci_high']:.1f}%)", "p": None, "direction": "Δ −34.5 pp"},
+        {"spec": 4, "domain": "Matched Clinical Cohort", "name": "PHAROS BRAF V600E NSCLC: Tumor Fraction < 1% vs >= 1% PPA (18/44 vs 30/36; 1 indeterminate TF excluded from TF strata)", "estimate": "40.9% vs 83.3% (Δ −42.4 pp)", "p": clin_anchor["pmc13416939_braf_nsclc_orr"]["tf_lt1_vs_ge1_fisher_p"], "direction": "Consistent"},
+        {"spec": 5, "domain": "Paired QNS Attrition", "name": f"Per-Protocol vs Intention-to-Test QNS-Adjusted Sensitivity (6 cohorts incl. BEACON; crude 80.8% → 63.2%; excl. RET k=5: {t1['itt_qns_attrition']['excl_ret_pp']['pooled_pct']:.1f}% → {t1['itt_qns_attrition']['excl_ret_itt']['pooled_pct']:.1f}%)", "estimate": f"GLMM PP {t1['itt_qns_attrition']['pp_pooled']['pooled_pct']:.1f}% → ITT {t1['itt_qns_attrition']['itt_pooled']['pooled_pct']:.1f}%", "p": None, "direction": "Consistent"},
+        {"spec": 6, "domain": "Exploratory Cross-Study GLMM", "name": "Exploratory GLMM: Plasma ctDNA vs FFPE Tissue PPA (40 unmatched genomic strata across 17 studies; study-aggregated sensitivity n=18 units)", "estimate": f"Meta-reg OR {t1['exploratory_plasma_vs_tissue_ppa']['or']:.2f} ({t1['exploratory_plasma_vs_tissue_ppa']['plasma_pred_pct']:.1f}% vs {t1['exploratory_plasma_vs_tissue_ppa']['tissue_pred_pct']:.1f}%); study-level OR {st_agg_r['or']:.2f} ({st_agg_r['plasma_pred_pct']:.1f}% vs {st_agg_r['tissue_pred_pct']:.1f}%)", "p": t1["exploratory_plasma_vs_tissue_ppa"]["wald_p"], "direction": "Exploratory"},
         {"spec": 7, "domain": "Exploratory Cross-Study GLMM", "name": "Exploratory Clinical Bridging Subset Only (excl. Analytical Platform-Wide)", "estimate": f"Plasma {cb_pl_ppa:.1f}% vs Tissue {cb_ti_ppa:.1f}% (OR {cb_ft[0]:.2f})", "p": float(cb_ft[1]), "direction": "Exploratory"},
         {"spec": 8, "domain": "Exploratory Cross-Study GLMM", "name": "Exploratory Specificity: Plasma vs Tissue NPA (37 genomic strata with negative comparators)", "estimate": f"Plasma {t1['by_specimen']['Plasma_ctDNA']['npa']['pooled_pct']:.2f}% vs Tissue {t1['by_specimen']['FFPE_Tissue']['npa']['pooled_pct']:.2f}%", "p": t1["exploratory_plasma_vs_tissue_npa"]["p"], "direction": "High NPA Both"},
-        {"spec": 9, "domain": "All-64-PMA Active Recall Incidence", "name": f"PRIMARY Withdrawal-Censored Exact Poisson IRR: PQP ({py_pqp_uniq}/{py_pqp_act:.2f} py) vs Non-PQP ({py_non_uniq}/{py_non_act:.2f} py) Unique PMA-Linked Events", "estimate": f"IRR {py_irr_act_uniq['irr']:.2f} (exact {py_irr_act_uniq['ci_low']:.2f}–{py_irr_act_uniq['ci_high']:.2f}; cluster-robust {r_s2['pma_clustered_robust_irr_unique_events']['ci_low_robust']:.2f}–{r_s2['pma_clustered_robust_irr_unique_events']['ci_high_robust']:.2f})", "p": py_irr_act_uniq["p"], "direction": "Primary"},
+        {"spec": 9, "domain": "All-64-PMA Active Recall Incidence", "name": f"PRIMARY Withdrawal-Censored Exact Poisson IRR: PQP ({py_pqp_uniq}/{py_pqp_act:.2f} py) vs 47 Non-PQP PMAs ({py_non_uniq}/{py_non_act:.2f} py) Unique PMA-Event Pairs (32 pairs from 29 FDA events)", "estimate": f"IRR {py_irr_act_uniq['irr']:.2f} (exact {py_irr_act_uniq['ci_low']:.2f}–{py_irr_act_uniq['ci_high']:.2f}; cluster-robust {r_s2['pma_clustered_robust_irr_unique_events']['ci_low_robust']:.2f}–{r_s2['pma_clustered_robust_irr_unique_events']['ci_high_robust']:.2f})", "p": py_irr_act_uniq["p"], "direction": "Primary"},
         {"spec": 10, "domain": "All-64-PMA Active Recall Incidence", "name": f"Linked Recall-PMA Records IRR ({py_pqp_rec} vs {py_non_rec} across 580.86 active py)", "estimate": f"IRR {py_irr_act_rec['irr']:.2f} ({py_irr_act_rec['ci_low']:.2f}–{py_irr_act_rec['ci_high']:.2f})", "p": py_irr_act_rec["p"], "direction": "Consistent"},
         {"spec": 11, "domain": "All-64-PMA Active Recall Incidence", "name": f"US-IVD-Only Linked Records Sensitivity ({py_pqp_usivd} vs {py_non_usivd} excl. 3 ex-US/RUO records)", "estimate": f"IRR {py_irr_act_usivd['irr']:.2f} ({py_irr_act_usivd['ci_low']:.2f}–{py_irr_act_usivd['ci_high']:.2f})", "p": py_irr_act_usivd["p"], "direction": "Consistent"},
         {"spec": 12, "domain": "All-64-PMA Sensitivity", "name": f"Administrative Censoring Sensitivity (676.58 PMA-years without APWD withdrawal censoring)", "estimate": f"IRR {py_irr_adm_uniq['irr']:.2f} ({py_irr_adm_uniq['ci_low']:.2f}–{py_irr_adm_uniq['ci_high']:.2f})", "p": py_irr_adm_uniq["p"], "direction": "Consistent"},
@@ -1354,14 +1366,15 @@ def main():
         {"spec": 14, "domain": "All-64-PMA Survival", "name": "Andersen–Gill Unadjusted Recurrent Events (Exact Supplement-Date Split, Withdrawal-Censored)", "estimate": f"HR {r_s2['ag_all64_unadjusted']['is_pqp']['hr']:.2f} ({r_s2['ag_all64_unadjusted']['is_pqp']['ci_low']:.2f}–{r_s2['ag_all64_unadjusted']['is_pqp']['ci_high']:.2f})", "p": r_s2["ag_all64_unadjusted"]["is_pqp"]["p"], "direction": "Consistent"},
         {"spec": 15, "domain": "All-64-PMA Survival", "name": "Andersen–Gill Supplement-Adjusted: PQP Platform Effect (and +10 Supps)", "estimate": f"PQP aHR {r_s2['ag_all64_td_adjusted']['is_pqp']['hr']:.2f} (P={r_s2['ag_all64_td_adjusted']['is_pqp']['p']:.3f}); +10 supps aHR {r_s2['ag_all64_td_adjusted']['td_supp_per10']['hr']:.2f} (P={r_s2['ag_all64_td_adjusted']['td_supp_per10']['p']:.3f})", "p": r_s2["ag_all64_td_adjusted"]["is_pqp"]["p"], "direction": "Attenuates w/ Supps"},
         {"spec": 16, "domain": "All-64-PMA Survival", "name": "Leave-One-PMA-Out Flagship Sensitivity (excl. P170019 F1CDx / excl. P160045 ODXTT)", "estimate": f"Excl. F1CDx +10 supps aHR {r_s2['ag_leave_out_f1cdx']['td_supp_per10']['hr']:.2f} (P={r_s2['ag_leave_out_f1cdx']['td_supp_per10']['p']:.3f}); Excl. ODXTT aHR {r_s2['ag_leave_out_oncomine']['td_supp_per10']['hr']:.2f} (P={r_s2['ag_leave_out_oncomine']['td_supp_per10']['p']:.3f})", "p": r_s2["ag_leave_out_f1cdx"]["td_supp_per10"]["p"], "direction": "Flagship-Sensitive"},
-        {"spec": 17, "domain": "All-64-PMA Competing Risks", "name": "Fine–Gray Subdistribution Hazard: Bioinformatics/Analytical First Recall (Cause 1, Converged)", "estimate": f"sHR {r_s2['fine_gray_all64_cause1_bioinf_analytical']['shr']:.2f} ({r_s2['fine_gray_all64_cause1_bioinf_analytical']['ci_low']:.2f}–{r_s2['fine_gray_all64_cause1_bioinf_analytical']['ci_high']:.2f})", "p": r_s2["fine_gray_all64_cause1_bioinf_analytical"]["p"], "direction": "Consistent"},
-        {"spec": 18, "domain": "Software Failure Calibration", "name": f"FDA Structured Software Root Cause: PQP ({pqp_sw_fda}/{pqp_n}) vs Non-NGS CDx ({non_sw_fda}/{non_n}) & {ivd_tot_recalls:,} IVDs ({ivd_sw_recalls}/{ivd_tot_recalls:,})", "estimate": f"{pqp_sw_fda/pqp_n*100:.1f}% vs {non_sw_fda/non_n*100:.1f}% (P={float(py_ft_sw_nonngs[1]):.4f}) & vs {ivd_sw_recalls/ivd_tot_recalls*100:.1f}% IVD (OR {r_res['tier3_calibration']['fisher_pqp_fda_software_vs_ivd']['or']:.2f}, P={float(py_ft_sw_ivd[1]):.4f})", "p": float(py_ft_sw_ivd[1]), "direction": "Consistent"},
-        {"spec": 19, "domain": "Software Failure Calibration", "name": "Expanded Rule Engine A Bioinformatics/Reporting-Software Share: PQP (11/18) vs Non-NGS (0/29)", "estimate": f"{pqp_bio}/{pqp_n} ({pqp_bio/pqp_n*100:.1f}%) vs {non_bio}/{non_n} ({non_bio/non_n*100:.1f}%); 6 of 11 FDA 'Under Investigation'/'Other'", "p": float(py_ft_bio_cdx[1]), "direction": "Consistent"},
-        {"spec": 20, "domain": "Descriptive MAUDE Audit", "name": "MAUDE/Recall Density: All-14 CDx, PQP, and 3-Code NGS/Somatic PCR (PQP+OWD+PZM) vs IVD", "estimate": f"All-14: 5.26; PQP: 0.78; 3-Code: {ngs_only_maude}/{ngs_only_rec}={ngs_only_maude/ngs_only_rec:.2f} vs IVD {ivd_tot_maude/ivd_tot_recalls:.1f}", "p": r_res["tier3_calibration"]["maude_density_ngs3_vs_ivd"]["p"], "direction": "Descriptive"},
+        {"spec": 17, "domain": "All-64-PMA First-Recall & Competing Risks", "name": "First-Recall Cox (Any Recall) and Fine–Gray Cause 1 (Bioinformatics/Analytical First Recall vs Cause 2 Reagent/Labeling)", "estimate": f"Cox HR {r_s2['first_recall_all64_cox']['is_pqp']['hr']:.2f} ({r_s2['first_recall_all64_cox']['is_pqp']['ci_low']:.2f}–{r_s2['first_recall_all64_cox']['is_pqp']['ci_high']:.2f}, P={r_s2['first_recall_all64_cox']['is_pqp']['p']:.2f}); Fine–Gray Cause 1 sHR {r_s2['fine_gray_all64_cause1_bioinf_analytical']['shr']:.2f} ({r_s2['fine_gray_all64_cause1_bioinf_analytical']['ci_low']:.2f}–{r_s2['fine_gray_all64_cause1_bioinf_analytical']['ci_high']:.2f})", "p": r_s2["fine_gray_all64_cause1_bioinf_analytical"]["p"], "direction": "Inconclusive"},
+        {"spec": 18, "domain": "Software Failure Calibration", "name": f"FDA Structured Software Root Cause: PQP ({pqp_sw_fda}/{pqp_n} rec.; {pqp_ufda}/{pqp_un} ev.) vs Non-PQP CDx (0/29 rec.; 0/21 ev.) & Disjoint Non-PQP IVDs ({ivd_sw_recalls - pqp_sw_fda}/{ivd_tot_recalls - pqp_n:,})", "estimate": f"{pqp_sw_fda/pqp_n*100:.1f}% rec. / {pqp_ufda/pqp_un*100:.1f}% ev. vs 0% (both P=.006); vs 12.3% disjoint IVDs (OR {r_res['tier3_calibration']['fisher_pqp_fda_software_vs_ivd_disjoint']['or']:.2f}, P=.06)", "p": float(py_ft_sw_uniq[1]), "direction": "Consistent"},
+        {"spec": 19, "domain": "Software Failure Calibration", "name": "Expanded Classifier A Reporting-Pipeline/Software Share: PQP (11/18 rec.; 10/14 ev.) vs Non-PQP (0/29 rec.; 0/21 ev.)", "estimate": f"Records: 11/18 (61.1%) vs 0/29 (P < .001); Unique events: 10/14 (71.4%) vs 0/21 (P < .001); 9/10 PQP events involve P170019", "p": float(py_ft_bio_uniq[1]), "direction": "Consistent"},
+        {"spec": 20, "domain": "Descriptive MAUDE Audit", "name": "MAUDE/Recall Density (Descriptive, Unadjusted for Test Volume): All-14, PQP Raw vs Noise-Excluded, and 3-Code Subset vs Nationwide IVD", "estimate": f"All-14: 5.26 (excl. noise 5.19); PQP raw: 0.78 (excl. 3 noise: 0.61 [11/18]); 3-Code: {ngs_only_maude}/{ngs_only_rec}={ngs_only_maude/ngs_only_rec:.2f} vs IVD {ivd_tot_maude/ivd_tot_recalls:.1f}", "p": None, "direction": "Descriptive"},
     ]
 
     master = {
         "article": "Article 56 (P10)",
+        "version": "v3.2.1",
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "disjoint_14_codes": P10_14_CODES,
         "pma_13_codes": [c for c in P10_14_CODES if c != "PZM"],
@@ -1478,6 +1491,7 @@ def main():
                 "pqp_median_days": float(np.median(lag_pqp_arr)) if lag_pqp_arr else 0.0,
                 "pqp_max_days": int(max(lag_pqp_arr)) if lag_pqp_arr else 0,
                 "nonpqp_median_days": float(np.median(lag_non_arr)) if lag_non_arr else 0.0,
+                "unique_events": lag_ev_r,
                 "top_delayed_recalls": sorted(fda_internal_lags, key=lambda x: -x["lag_days"])[:6],
             },
             "tri_national_synchronization": {
@@ -1530,7 +1544,7 @@ def main():
     (VER_DIR / "python_requirements.lock").write_text(pip_out, encoding="utf-8")
 
     print("=" * 74)
-    print("final POST-ARBITRATION SUMMARY (100% REAL DATA, PYTHON <-> R PARITY PASS)")
+    print("v3.2.1 POST-ARBITRATION SUMMARY (100% REAL DATA, PYTHON <-> R PARITY PASS)")
     print("=" * 74)
     print(f"  PROfound P200016 Table 23 (n=495): Eval {profound_py['evaluable_ppa']['pct']:.1f}% ({profound_py['evaluable_ppa']['ci_low']:.1f}-{profound_py['evaluable_ppa']['ci_high']:.1f}%) -> Tested {profound_py['tested_ppa']['pct']:.1f}% ({profound_py['tested_ppa']['ci_low']:.1f}-{profound_py['tested_ppa']['ci_high']:.1f}%) -> ITT {profound_py['itt_tissue_pos_ppa']['pct']:.1f}% ({profound_py['itt_tissue_pos_ppa']['ci_low']:.1f}-{profound_py['itt_tissue_pos_ppa']['ci_high']:.1f}%)")
     print(f"  Exploratory GLMM PPA (40 genomic strata): Plasma {t1['exploratory_plasma_vs_tissue_ppa']['plasma_pred_pct']:.1f}% vs Tissue {t1['exploratory_plasma_vs_tissue_ppa']['tissue_pred_pct']:.1f}% (OR={t1['exploratory_plasma_vs_tissue_ppa']['or']:.2f}, P={t1['exploratory_plasma_vs_tissue_ppa']['wald_p']:.2e})")
