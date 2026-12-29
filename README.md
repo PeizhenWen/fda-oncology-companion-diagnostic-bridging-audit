@@ -1,4 +1,4 @@
-# Bridging Attrition, Recalls, and Surveillance Gaps in FDA Oncology Companion Diagnostics
+# Plasma Test Yield in PROfound and Recalls of FDA-Approved Oncology Companion Diagnostics
 
 Reproducible Python (3.10) and R (4.5.3) analysis scripts (39 of 39 deterministic cross-verification parity), hierarchical GLMM concordance and independent patient-level clinical-bridging models, withdrawal-censored 64-PMA and deduplicated 58-product commercial-kit recall survival firewalls, three-tier software attribution scripts, pure-vector figure scripts, and frozen aggregate regulatory summary tables auditing FDA-authorized pan-cancer companion diagnostics across openFDA PMA, 510(k)/De Novo, Recall, Device Enforcement, and MAUDE databases (14 core codes plus Class III MSI code SFL sensitivity), PMC open-access validation studies, UK MHRA Field Safety Notices, and Health Canada recalls.
 
