@@ -278,7 +278,7 @@ def rehash_manifest():
                 sum_lines.append(f"{d}  {rel}")
     (RAW_DIR / "SHA256SUMS.txt").write_text("\n".join(sum_lines) + "\n", encoding="utf-8")
     manifest = {
-        "article": "Article 56 (P10)",
+        "study": "FDA Oncology Companion Diagnostics Lifecycle Audit",
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "file_count": len(files),
         "total_bytes": sum(x["bytes"] for x in files),

@@ -17,8 +17,8 @@ PMC11736281,39815744,2025,cobas EGFR Mutation Test v2,Liquid_PCR_CDx,Plasma_ctDN
 PMC11736281,39815744,2025,cobas EGFR Mutation Test v2,Liquid_PCR_CDx,Plasma_ctDNA,SNV,Clinical_Bridging,EGFR T790M plasma vs paired tissue NSCLC,9,17,12,28,26,40,0,26,34.62,34.62,70.0
 PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,SNV,Analytical_Platform,Platform-wide SUBs vs evNGS,1111,39,334,242540,1150,242874,0,1150,96.61,96.61,99.86
 PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,Indel,Analytical_Platform,Platform-wide INDELs vs evNGS,171,34,41,41678,205,41719,0,205,83.41,83.41,99.9
-PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,CNV_Amplification,Analytical_Platform,CNA Amplifications vs evNGS,36,8,22,13878,44,13900,0,44,81.82,81.82,99.84
-PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,CNV_Amplification,Analytical_Platform,CNA Homozygous Deletions vs evNGS,15,2,16,13911,17,13927,0,17,88.24,88.24,99.89
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,CNV_Copy_Number_Alteration,Analytical_Platform,CNA Amplifications vs evNGS,36,8,22,13878,44,13900,0,44,81.82,81.82,99.84
+PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,CNV_Copy_Number_Alteration,Analytical_Platform,CNA Homozygous Deletions vs evNGS,15,2,16,13911,17,13927,0,17,88.24,88.24,99.89
 PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,Fusion_Rearrangement,Analytical_Platform,Platform-wide Rearrangements vs evNGS,14,3,6,8713,17,8719,0,17,82.35,82.35,99.93
 PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,SNV,Clinical_Bridging,BRAF V600E Melanoma vs cobas 4800,149,1,1,121,150,122,0,150,99.33,99.33,99.18
 PMC8926248,35294956,2022,FoundationOne CDx,Tissue_NGS_CDx,FFPE_Tissue,SNV,Clinical_Bridging,PIK3CA breast substitutions vs evNGS,53,0,0,48,53,48,0,53,100.0,100.0,100.0

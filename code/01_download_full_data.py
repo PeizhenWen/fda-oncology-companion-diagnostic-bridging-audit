@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Stage 1A: Complete 100% Real Open Public Regulatory Data Acquisition — Article 56 (P10)
+Stage 1A: Complete 100% Real Open Public Regulatory Data Acquisition — FDA Oncology Companion Diagnostics Lifecycle Audit
 Pan-Cancer FDA Companion Diagnostics (CDx) & Liquid Biopsy ctDNA NGS (1998-2026)
 
 14 Disjoint Oncology CDx Product Codes (0% overlap with Batch 1 [50+11], B15/B16 [21], P11 [6], P12 [8]):
@@ -536,7 +536,7 @@ def write_sha256_manifest():
                 sum_lines.append(f"{d}  {rel}")
     (RAW_DIR / "SHA256SUMS.txt").write_text("\n".join(sum_lines) + "\n", encoding="utf-8")
     manifest = {
-        "article": "Article 56 (P10)",
+        "study": "FDA Oncology Companion Diagnostics Lifecycle Audit",
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "file_count": len(files),
         "total_bytes": sum(x["bytes"] for x in files),

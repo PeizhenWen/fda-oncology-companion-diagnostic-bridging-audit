@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """
-final Publication Pure-Vector Publication Figure Suite — Article 56 (P10)
+JAMA Network Open Pure-Vector Publication Figure Suite
+Pan-Cancer FDA Oncology Companion Diagnostics Lifecycle Audit (1997-2026)
 
 Outputs:
   Main Figures (3 pure-vector PDFs, Type 3 = 0, exact 170.00 mm width, zero gridlines):
     - Figure_1.pdf: 29-Year FDA Premarket Approval and Statutory Supplement Architecture (1997-2026)
     - Figure_2.pdf: Matched Same-Cohort Bridging Attrition, Low-TF Sensitivity, and Exploratory Concordance
-    - Figure_3.pdf: Active All-64-PMA Recall Incidence, Failure-Mode Taxonomy, and Public Disclosure Delays
+    - Figure_3.pdf: Active All-64-PMA Recall Incidence, Failure-Mode Taxonomy, and 23-Event Posting Delays
   Supplementary Figures (2 high-resolution 300-DPI PNGs for Supplement 1):
     - eFigure_1.png: Preanalytical Specimen Unevaluability and Paired PP-to-ITT Sensitivity Drop
-    - eFigure_2.png: Descriptive MAUDE Reporting Density and All-64-PMA Sensitivity Forest
+    - eFigure_2.png: Recall Hazard Firewall Sensitivity Forest and Descriptive MAUDE Reporting Density
 
 Strictly data-driven from _WORK/03_results/master_results.json & CSVs.
-All P values adhere to standard no-leading-zero style.
+All P values adhere to JAMA Network Open / AMA 11th edition no-leading-zero style.
 All decimal rounding uses exact Decimal ROUND_HALF_UP from raw fractions/floats.
 """
 from decimal import Decimal, ROUND_HALF_UP
@@ -32,13 +33,14 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 RES_DIR = BASE_DIR / "_WORK" / "03_results"
 FIG_DIR = BASE_DIR / "_WORK" / "04_figures_v4"
 PREV_DIR = BASE_DIR / "_WORK" / "fig_preview_v4"
-SUB_FIG_DIR = BASE_DIR / "figures"
+SUB_FIG_DIR = BASE_DIR / "SUBMISSION" / "00_通用母版" / "Figure"
 for d in (FIG_DIR, PREV_DIR, SUB_FIG_DIR):
     d.mkdir(parents=True, exist_ok=True)
 
 M = json.loads((RES_DIR / "master_results.json").read_text(encoding="utf-8"))
 CT_DF = pd.read_csv(RES_DIR / "p10_recall_taxonomy_crosstab.csv")
 QNS_DF = pd.read_csv(RES_DIR / "p10_qns_itt_pairs.csv")
+REC_DF = pd.read_csv(RES_DIR / "p10_recall_adjudication.csv")
 
 MM = 1.0 / 25.4
 W_MM = 170.0
@@ -187,10 +189,10 @@ def make_figure_2():
     pf = M["profound_p200016_table23"]
     t1 = M["tier1_concordance_glmm"]
 
-    fig = plt.figure(figsize=(W_MM * MM, 158 * MM))
-    ax1 = fig.add_axes([0.085, 0.695, 0.340, 0.255])
-    ax2 = fig.add_axes([0.660, 0.695, 0.310, 0.255])
-    ax3 = fig.add_axes([0.275, 0.095, 0.500, 0.455])
+    fig = plt.figure(figsize=(W_MM * MM, 160 * MM))
+    ax1 = fig.add_axes([0.085, 0.700, 0.340, 0.250])
+    ax2 = fig.add_axes([0.660, 0.700, 0.310, 0.250])
+    ax3 = fig.add_axes([0.275, 0.115, 0.500, 0.440])
 
     # ---- Panel A: PROfound Table 23 ----
     ax1.grid(False)
@@ -250,7 +252,7 @@ def make_figure_2():
         "Plasma TF <1% PPA (18/44)",
         "Liquid+ ORR (29/48)",
         "All Liquid-FN ORR (19/33)",
-        "TF <1% FN ORR (19/27)",
+        "TF <1% FN ORR (19/27)†",
         "Unevaluable ORR (14/17)",
     ]
     ph_vals = [68 / 73 * 100, 30 / 36 * 100, 18 / 44 * 100, 29 / 48 * 100, 19 / 33 * 100, 19 / 27 * 100, 14 / 17 * 100]
@@ -288,7 +290,7 @@ def make_figure_2():
         (f"MSI / TMB / HRD (k = {bv['MSI_TMB_HRD']['ppa']['k']})", bv["MSI_TMB_HRD"]["ppa"]["pooled_pct"], bv["MSI_TMB_HRD"]["ppa"]["ci_low_pct"], bv["MSI_TMB_HRD"]["ppa"]["ci_high_pct"], C_SLATE, False),
         (f"Fusions / Rearrangements (k = {bv['Fusion_Rearrangement']['ppa']['k']})", bv["Fusion_Rearrangement"]["ppa"]["pooled_pct"], bv["Fusion_Rearrangement"]["ppa"]["ci_low_pct"], bv["Fusion_Rearrangement"]["ppa"]["ci_high_pct"], C_SLATE, False),
         (f"HRR Composite* (k = {bv['HRR_Composite']['ppa']['k']})", bv["HRR_Composite"]["ppa"]["pooled_pct"], bv["HRR_Composite"]["ppa"]["ci_low_pct"], bv["HRR_Composite"]["ppa"]["ci_high_pct"], C_AMBER, False),
-        (f"CNV / Amplifications* (k = {bv['CNV_Amplification']['ppa']['k']})", bv["CNV_Amplification"]["ppa"]["pooled_pct"], bv["CNV_Amplification"]["ppa"]["ci_low_pct"], bv["CNV_Amplification"]["ppa"]["ci_high_pct"], C_AMBER, False),
+        (f"CNV / Copy-Number Alterations* (k = {bv['CNV_Copy_Number_Alteration']['ppa']['k']})", bv["CNV_Copy_Number_Alteration"]["ppa"]["pooled_pct"], bv["CNV_Copy_Number_Alteration"]["ppa"]["ci_low_pct"], bv["CNV_Copy_Number_Alteration"]["ppa"]["ci_high_pct"], C_AMBER, False),
         ("Paired 6-Cohort QNS Sensitivity", None, None, None, None, True),
         ("Per-Protocol (k = 6)", itt["pp_pooled"]["pooled_pct"], itt["pp_pooled"]["ci_low_pct"], itt["pp_pooled"]["ci_high_pct"], C_TEAL, False),
         ("ITT QNS-Adjusted (k = 6)", itt["itt_pooled"]["pooled_pct"], itt["itt_pooled"]["ci_low_pct"], itt["itt_pooled"]["ci_high_pct"], C_VERM, False),
@@ -316,10 +318,12 @@ def make_figure_2():
     ax3.set_title("C. Exploratory Cross-Study Binomial-Logit GLMM Across 43 Unmatched Strata", loc="left", pad=6, fontsize=7.1)
 
     pt_glmm = t1["exploratory_plasma_vs_tissue_ppa"]
+    cb_ind = t1["clinical_bridging_independent_study_level"]
     fig.text(
-        0.50, 0.012,
-        f"Exploratory unmatched GLMM: plasma vs tissue OR, {rhu(pt_glmm['or'], 2)} (95% CI, {rhu(pt_glmm['ci_low'], 2)}–{rhu(pt_glmm['ci_high'], 2)}; {jama_p(pt_glmm['wald_p'])}); *exact binomial 95% CI (k < 3).",
-        ha="center", va="bottom", fontsize=6.05, style="italic", color="#333333",
+        0.50, 0.008,
+        f"Subgroup GLMMs shown; 40-stratum meta-regression: 79.3% vs 95.1% (OR, {rhu(pt_glmm['or'], 2)}; 95% CI, {rhu(pt_glmm['ci_low'], 2)}–{rhu(pt_glmm['ci_high'], 2)}; {jama_p(pt_glmm['wald_p'])}; I² = {rhu(pt_glmm['i2_higgins_logit_pct'], 1)}%).\n"
+        f"Independent clinical-bridging GLMM (n = {cb_ind['n_study_matrix_units']} study-matrix units): {rhu(cb_ind['plasma_pred_pct'], 1)}% vs {rhu(cb_ind['tissue_pred_pct'], 1)}% (OR, {rhu(cb_ind['or'], 2)}; {jama_p(cb_ind['p'])}). †Indeterminate-TF patient (legend). *Exact binomial CI (k < 3).",
+        ha="center", va="bottom", fontsize=5.35, style="italic", color="#333333", linespacing=1.22,
     )
 
     save_fig(fig, "Figure_2", is_main=True)
@@ -337,10 +341,10 @@ def make_figure_3():
     kap = M["algorithmic_rule_agreement"]
     inv = {x["product_code"]: x for x in M["table1_14code_inventory"]}
 
-    fig = plt.figure(figsize=(W_MM * MM, 148 * MM))
+    fig = plt.figure(figsize=(W_MM * MM, 155 * MM))
     ax1 = fig.add_axes([0.245, 0.565, 0.285, 0.370])
     ax2 = fig.add_axes([0.650, 0.600, 0.320, 0.335])
-    ax3 = fig.add_axes([0.305, 0.085, 0.665, 0.330])
+    ax3 = fig.add_axes([0.245, 0.085, 0.725, 0.325])
 
     # ---- Panel A: Active All-64-PMA Unique Recall Event Incidence ----
     ax1.grid(False)
@@ -370,20 +374,22 @@ def make_figure_3():
     ax1.set_yticklabels([x[0] for x in rate_items], fontsize=5.95)
     ax1.set_xlim(-1.0, 62.0)
     ax1.set_xticks([0, 10, 20, 30, 40, 50, 60])
-    ax1.set_xlabel("Unique Recall Events / 100 Active PMA-Yrs")
+    ax1.set_xlabel("Unique PMA–Event Pairs / 100 Active PMA-Yrs")
     ax1.set_title("A. Active All-64-PMA Recall Incidence", loc="left", pad=6, fontsize=7.1)
 
     irr_u = s2["exact_poisson_irr_active_unique_events"]
     rob_u = s2["pma_clustered_robust_irr_unique_events"]
+    p58_u = s2["product_58_dedup"]["exact_poisson"]
     ag_td = s2["ag_all64_td_adjusted"]
     box_txt = (
         f"PQP vs 47 Non-PQP:\n"
-        f"IRR, {rhu(irr_u['irr'], 2)} (exact {jama_p(irr_u['p'])})\n"
-        f"Robust CI, {rhu(rob_u['ci_low_robust'], 2)}–{rhu(rob_u['ci_high_robust'], 2)} ({jama_p(rob_u['p_robust'])})\n"
+        f"64-PMA IRR, {rhu(irr_u['irr'], 2)} ({jama_p(irr_u['p'])})\n"
+        f"Robust CI, {rhu(rob_u['ci_low_robust'], 2)}–{rhu(rob_u['ci_high_robust'], 2)}\n"
+        f"N=58 Product IRR, {rhu(p58_u['irr'], 2)} ({jama_p(p58_u['p'])})\n"
         f"AG PQP aHR, {rhu(ag_td['is_pqp']['hr'], 2)} ({jama_p(ag_td['is_pqp']['p'])})"
     )
-    ax1.text(61.0, -0.12, box_txt, ha="right", va="bottom", fontsize=5.2,
-             bbox=dict(boxstyle="round,pad=0.22", facecolor="#F7F9FB", edgecolor="#BCC5CE", linewidth=0.55))
+    ax1.text(61.0, -0.22, box_txt, ha="right", va="bottom", fontsize=5.0,
+             bbox=dict(boxstyle="round,pad=0.20", facecolor="#F7F9FB", edgecolor="#BCC5CE", linewidth=0.55))
 
     # ---- Panel B: Oncology Recall Taxonomy ----
     ax2.grid(False)
@@ -423,47 +429,109 @@ def make_figure_3():
     ax2.set_xlabel("Share of Oncology Recalls, %")
     ax2.set_title("B. Failure-Mode Taxonomy", loc="left", pad=6, fontsize=7.1)
     ax2.text(
-        2.5, 3.45,
-        f"FDA software: 27.8% vs 0% (P = .006)\nClassifier A: 61.1% vs 0% (P < .001; κ = {rhu(kap['recall_47_oncology']['kappa'], 2)})",
-        ha="left", va="bottom", fontsize=5.45, style="italic", color="#111111", linespacing=1.18,
+        0.5, 3.43,
+        f"FDA SW: 27.8% / 35.7% (P = .006); Strict: 44.4% / 50.0%\n"
+        f"Broad A: 61.1% / 71.4% (P < .001; inter-rule κ = {rhu(kap['recall_47_oncology']['kappa'], 2)})",
+        ha="left", va="bottom", fontsize=4.65, style="italic", color="#111111", linespacing=1.18,
     )
 
     handles = [mpatches.Patch(facecolor=c[2], edgecolor="white", label=c[1]) for c in cats]
     ax2.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.46, -0.20), ncol=2,
                frameon=False, fontsize=6.05, handlelength=0.85, columnspacing=0.9, labelspacing=0.3)
 
-    # ---- Panel C (Full-Width): FDA Public Posting Delays & Transatlantic Clocks ----
+    # ---- Panel C (Full-Width Strip/Dot-Plot of ALL 23 Dated Unique Recall Events) ----
     ax3.grid(False)
-    lag_bars = [
-        ("PQP 97854 (Omitted CDx Claims*)", 1109, C_VERM),
-        ("PQP 96804 (Software FN Claims)", 835, C_VERM),
-        ("PQP 96802 (Software FN Claims)", 346, C_AMBER),
-        ("NKF 26070 (c-KIT Staining)", 229, C_SLATE),
-        ("OWD 70058 (KRAS Control)", 190, C_BLUE),
-        ("PQP NGS Median (n = 11 Dated)", t2["fda_internal_posting_lag"]["pqp_median_days"], C_NAVY),
-        ("All Oncology Median (n = 29)", t2["fda_internal_posting_lag"]["median_days"], C_TEAL),
-    ]
-    y3 = np.arange(len(lag_bars))[::-1]
-    ax3.barh(y3, [x[1] for x in lag_bars], height=0.58, color=[x[2] for x in lag_bars], edgecolor="#222222", linewidth=0.5)
-    for y, (_, v, _) in zip(y3, lag_bars):
-        lbl_d = f"{int(round(v)):,} d" if v >= 100 else f"{rhu(v, 1)} d"
-        ax3.text(v + 16, y, lbl_d, va="center", ha="left", fontsize=6.2, fontweight="bold", color="#111111")
-    ax3.set_yticks(y3)
-    ax3.set_yticklabels([x[0] for x in lag_bars], fontsize=6.15)
-    ax3.set_xlim(0, 1280)
-    ax3.set_xticks([0, 200, 400, 600, 800, 1000, 1200])
-    ax3.xaxis.set_major_formatter(FuncFormatter(lambda x, pos: f"{int(x):,}"))
-    ax3.set_xlabel("Days From Recall Initiation to Official FDA Public Posting")
-    ax3.set_title("C. FDA Public Posting Delays and Transatlantic Regulatory Disclosure Clocks", loc="left", pad=6, fontsize=7.15)
+    ev_lag = t2["fda_internal_posting_lag"]["unique_events"]
+    dated_ev = REC_DF[REC_DF["official_post_lag_days"].notna()].drop_duplicates("res_event_number").copy()
+    dated_ev["lag"] = dated_ev["official_post_lag_days"].astype(float)
+    assert len(dated_ev) == 23, f"Expected 23 dated events, got {len(dated_ev)}"
 
+    pqp_ev = dated_ev[dated_ev["product_code"] == "PQP"].sort_values("lag")
+    non_ev = dated_ev[dated_ev["product_code"] != "PQP"].sort_values("lag")
+    all_ev = dated_ev.sort_values("lag")
+
+    def _jitter_y(vals, base_y, log_tol=0.065, step=0.115):
+        """Deterministic symmetric vertical stacking for close log-scale points (zero overlap)."""
+        xs = np.log10(np.asarray(vals, dtype=float))
+        ys = np.full(len(xs), float(base_y))
+        i = 0
+        while i < len(xs):
+            j = i + 1
+            while j < len(xs) and (xs[j] - xs[i]) < log_tol:
+                j += 1
+            m = j - i
+            if m > 1:
+                offs = (np.arange(m) - (m - 1) / 2.0) * step
+                ys[i:j] = base_y + offs
+            i = j
+        return ys
+
+    # Vertical reference line at 30-day statutory target
+    ax3.axvline(30.0, color="#B8C0C8", linestyle="--", linewidth=0.8, zorder=1)
+    ax3.text(30.0, 2.58, "30 d", ha="center", va="bottom", fontsize=5.3, color="#666E75")
+
+    row_specs = [
+        (2.0, f"PQP NGS (n = 10)\nMed {rhu(ev_lag['pqp_median_days'], 1)} d ({rhu(ev_lag['pqp_iqr_low'], 1)}–{rhu(ev_lag['pqp_iqr_high'], 1)})", pqp_ev, C_VERM, ev_lag["pqp_median_days"], ev_lag["pqp_iqr_low"], ev_lag["pqp_iqr_high"]),
+        (1.0, f"Non-PQP CDx (n = 13)\nMed {rhu(ev_lag['nonpqp_median_days'], 1)} d ({rhu(ev_lag['nonpqp_iqr_low'], 1)}–{rhu(ev_lag['nonpqp_iqr_high'], 1)})", non_ev, C_BLUE, ev_lag["nonpqp_median_days"], ev_lag["nonpqp_iqr_low"], ev_lag["nonpqp_iqr_high"]),
+        (0.0, f"All Dated (n = 23)\nMed {rhu(ev_lag['median_days'], 1)} d ({rhu(ev_lag['iqr_low'], 1)}–{rhu(ev_lag['iqr_high'], 1)})", all_ev, C_SLATE, ev_lag["median_days"], ev_lag["iqr_low"], ev_lag["iqr_high"]),
+    ]
+    for base_y, lbl, df_sub, col, med, q25, q75 in row_specs:
+        # IQR horizontal bar + diamond median marker cleanly underneath points
+        ax3.plot([q25, q75], [base_y - 0.25, base_y - 0.25], color=col, linewidth=2.2, solid_capstyle="round", zorder=2)
+        ax3.plot(med, base_y - 0.25, "D", color="#111111", markersize=3.8, markerfacecolor="white", markeredgewidth=1.1, zorder=5)
+        yv = _jitter_y(df_sub["lag"].values, base_y + 0.05, log_tol=0.055, step=0.105)
+        for (_, erow), yy in zip(df_sub.iterrows(), yv):
+            pt_col = C_VERM if erow["product_code"] == "PQP" else C_BLUE
+            ax3.scatter(erow["lag"], yy, s=24, color=pt_col, edgecolors="#111111", linewidths=0.45, zorder=4)
+
+    # Crisp non-overlapping callouts for top 3 PQP outliers + top non-PQP outlier
+    ax3.annotate(
+        "96802: 346 d\n(SW FN claim)",
+        xy=(346, 2.09), xytext=(155, 2.52),
+        ha="center", va="bottom", fontsize=5.25, fontweight="bold", color=C_AMBER,
+        arrowprops=dict(arrowstyle="->", color=C_AMBER, lw=0.75),
+    )
+    ax3.annotate(
+        "96804: 835 d\n(SW FN claim)",
+        xy=(835, 2.09), xytext=(445, 2.52),
+        ha="center", va="bottom", fontsize=5.25, fontweight="bold", color=C_VERM,
+        arrowprops=dict(arrowstyle="->", color=C_VERM, lw=0.75),
+    )
+    ax3.annotate(
+        "97854*: 1,109 d\n(Omitted claims page)",
+        xy=(1109, 2.09), xytext=(1480, 2.52),
+        ha="right", va="bottom", fontsize=5.25, fontweight="bold", color=C_VERM,
+        arrowprops=dict(arrowstyle="->", color=C_VERM, lw=0.75),
+    )
+    ax3.annotate(
+        "26070: 229 d (NKF)",
+        xy=(229, 1.07), xytext=(229, 1.35),
+        ha="center", va="bottom", fontsize=4.95, color=C_BLUE,
+        arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=0.7),
+    )
+
+    ax3.set_xscale("log")
+    ax3.set_xlim(18.0, 1550.0)
+    ax3.set_ylim(-0.48, 2.98)
+    ax3.xaxis.set_major_locator(FixedLocator([20, 30, 50, 100, 200, 500, 1000]))
+    ax3.xaxis.set_major_formatter(FuncFormatter(lambda x, pos: f"{int(x):,}"))
+    ax3.xaxis.set_minor_locator(FixedLocator([]))
+    ax3.set_yticks([2.0, 1.0, 0.0])
+    ax3.set_yticklabels([r[1] for r in row_specs], fontsize=5.8)
+    ax3.set_xlabel("Days From Recall Initiation to Official FDA Public Posting (Log Scale; 23 Dated Events; 12 Missing 2016–2022)")
+    ax3.set_title("C. Official FDA Public Posting Delays Across All 23 Dated Recall Events (Wilcoxon P = .48)", loc="left", pad=6, fontsize=7.0)
+
+    # Place Transatlantic Disclosure Sync box cleanly in empty right-middle space (Non-PQP row has zero dots > 229 d!)
     box_c = (
-        "Transatlantic Disclosure Comparison (VENTANA PD-L1 SP142, Event 91199):\n"
-        "UK MHRA published 46 d earlier and Health Canada 23 d earlier than FDA (Jan 6, 2023).\n"
-        "*Event 97854: manufacturer issued amended customer reports within 7 d in Nov 2022."
+        "Transatlantic Sync (SP142, 91199):\n"
+        "UK −46 d, HC −23 d vs FDA post\n"
+        "(+3 d, +26 d vs FDA init; cobas v2:\n"
+        "UK +3 d, HC +84 d vs FDA init).\n"
+        "*97854: 7-d firm report amendment."
     )
     ax3.text(
-        1265, 0.10, box_c, ha="right", va="bottom", fontsize=5.75, color=C_NAVY,
-        bbox=dict(boxstyle="round,pad=0.30", facecolor="#F7F9FB", edgecolor="#BCC5CE", linewidth=0.55),
+        1490, 1.00, box_c, ha="right", va="center", fontsize=4.85, color=C_NAVY, linespacing=1.18,
+        bbox=dict(boxstyle="round,pad=0.24", facecolor="#F7F9FB", edgecolor="#BCC5CE", linewidth=0.55),
     )
 
     save_fig(fig, "Figure_3", is_main=True)
@@ -536,40 +604,50 @@ def make_supp_figures():
     ax2.legend(loc="lower left", bbox_to_anchor=(-0.03, 1.015), ncol=2, frameon=False, fontsize=5.55, handletextpad=0.25, columnspacing=0.75)
     save_fig(fig, "eFigure_1", is_main=False)
 
-    # ---- eFigure 2 (SWAPPED: Panel A = All-64-PMA Sensitivity Forest; Panel B = Descriptive MAUDE Density) ----
-    fig = plt.figure(figsize=(W_MM * MM, 94 * MM))
-    ax1 = fig.add_axes([0.215, 0.135, 0.185, 0.765])  # Panel A (Left): Sensitivity Forest + right numeric CI column
-    ax2 = fig.add_axes([0.745, 0.135, 0.230, 0.765])  # Panel B (Right): Descriptive MAUDE Density (generous gap for Panel A CI text + Panel B y-labels)
+    # ---- eFigure 2 (Panel A = 12-Specification Recall Hazard Firewall Forest; Panel B = Descriptive MAUDE Density) ----
+    fig = plt.figure(figsize=(W_MM * MM, 102 * MM))
+    ax1 = fig.add_axes([0.235, 0.125, 0.175, 0.785])  # Panel A (Left): Sensitivity Forest + right numeric CI column
+    ax2 = fig.add_axes([0.745, 0.125, 0.230, 0.785])  # Panel B (Right): Descriptive MAUDE Density
 
-    # Panel A (Left): All-64-PMA Sensitivity Forest
+    # Panel A (Left): 12-Specification Recall Hazard Firewall Forest
     ax1.grid(False)
+    p58 = s2["product_58_dedup"]["exact_poisson"]
+    c17 = s2["contemporaneous_2017_2026"]
+    u29 = s2["exact_poisson_irr_unique_29_fda_events"]
+    sfl = s2["exact_poisson_irr_15code_67pma_incl_sfl"]
+    app_r = s2["applicant_clustered_robust_irr_unique_events"]
+    loo_f1 = s2["loo_primary_irr_excl_p170019"]
+    fg60 = s2["fine_gray_post2003_60pma_cause1"]
+
     f_specs = [
-        ("IRR: Active Unique (580.9 py)", s2["exact_poisson_irr_active_unique_events"]["irr"], s2["exact_poisson_irr_active_unique_events"]["ci_low"], s2["exact_poisson_irr_active_unique_events"]["ci_high"], C_VERM),
-        ("IRR: Cluster-Robust CI", s2["pma_clustered_robust_irr_unique_events"]["irr"], s2["pma_clustered_robust_irr_unique_events"]["ci_low_robust"], s2["pma_clustered_robust_irr_unique_events"]["ci_high_robust"], C_VERM),
-        ("IRR: Admin Censor (676.6 py)", s2["exact_poisson_irr_admin_unique_events"]["irr"], s2["exact_poisson_irr_admin_unique_events"]["ci_low"], s2["exact_poisson_irr_admin_unique_events"]["ci_high"], C_AMBER),
-        ("IRR: US-IVD-Only Records", s2["exact_poisson_irr_active_us_ivd_only"]["irr"], s2["exact_poisson_irr_active_us_ivd_only"]["ci_low"], s2["exact_poisson_irr_active_us_ivd_only"]["ci_high"], C_AMBER),
-        ("IRR: Any-NGS (+P190014)", s2["exact_poisson_irr_active_any_ngs_incl_p190014"]["irr"], s2["exact_poisson_irr_active_any_ngs_incl_p190014"]["ci_low"], s2["exact_poisson_irr_active_any_ngs_incl_p190014"]["ci_high"], C_AMBER),
-        ("AG Unadj. PQP HR", s2["ag_all64_unadjusted"]["is_pqp"]["hr"], s2["ag_all64_unadjusted"]["is_pqp"]["ci_low"], s2["ag_all64_unadjusted"]["is_pqp"]["ci_high"], C_BLUE),
-        ("AG Adj. PQP aHR", s2["ag_all64_td_adjusted"]["is_pqp"]["hr"], s2["ag_all64_td_adjusted"]["is_pqp"]["ci_low"], s2["ag_all64_td_adjusted"]["is_pqp"]["ci_high"], C_BLUE),
-        ("AG +10 Supps aHR", s2["ag_all64_td_adjusted"]["td_supp_per10"]["hr"], s2["ag_all64_td_adjusted"]["td_supp_per10"]["ci_low"], s2["ag_all64_td_adjusted"]["td_supp_per10"]["ci_high"], C_TEAL),
+        ("Primary 64-PMA IRR (580.9 py)", s2["exact_poisson_irr_active_unique_events"]["irr"], s2["exact_poisson_irr_active_unique_events"]["ci_low"], s2["exact_poisson_irr_active_unique_events"]["ci_high"], C_VERM),
+        ("PMA-Clustered Robust CI", s2["pma_clustered_robust_irr_unique_events"]["irr"], s2["pma_clustered_robust_irr_unique_events"]["ci_low_robust"], s2["pma_clustered_robust_irr_unique_events"]["ci_high_robust"], C_VERM),
+        ("Applicant-Clustered CI (21 Firms)", app_r["irr"], app_r["ci_low_robust"], app_r["ci_high_robust"], C_VERM),
+        ("N=58 Product Dedup IRR", p58["irr"], p58["ci_low"], p58["ci_high"], C_VERM),
+        ("2017–2026 Window IRR", c17["irr"], c17["ci_low"], c17["ci_high"], C_VERM),
+        ("Unique 29 FDA Events IRR", u29["irr"], u29["ci_low"], u29["ci_high"], C_AMBER),
+        ("15-Code (+SFL, 67 PMAs) IRR", sfl["irr"], sfl["ci_low"], sfl["ci_high"], C_AMBER),
+        ("Excl. P170019 Primary IRR", loo_f1["irr"], loo_f1["ci_low"], loo_f1["ci_high"], C_AMBER),
+        ("AG Adj. PQP aHR (64 PMAs)", s2["ag_all64_td_adjusted"]["is_pqp"]["hr"], s2["ag_all64_td_adjusted"]["is_pqp"]["ci_low"], s2["ag_all64_td_adjusted"]["is_pqp"]["ci_high"], C_BLUE),
+        ("AG +10 Supps aHR (64 PMAs)", s2["ag_all64_td_adjusted"]["td_supp_per10"]["hr"], s2["ag_all64_td_adjusted"]["td_supp_per10"]["ci_low"], s2["ag_all64_td_adjusted"]["td_supp_per10"]["ci_high"], C_TEAL),
         ("Excl. F1CDx +10 Supps aHR", s2["ag_leave_out_f1cdx"]["td_supp_per10"]["hr"], s2["ag_leave_out_f1cdx"]["td_supp_per10"]["ci_low"], s2["ag_leave_out_f1cdx"]["td_supp_per10"]["ci_high"], C_GRAY),
-        ("Fine–Gray Cause 1 sHR", s2["fine_gray_all64_cause1_bioinf_analytical"]["shr"], s2["fine_gray_all64_cause1_bioinf_analytical"]["ci_low"], s2["fine_gray_all64_cause1_bioinf_analytical"]["ci_high"], C_SLATE),
+        ("60-PMA Post-2003 FG C1 sHR", fg60["shr"], fg60["ci_low"], fg60["ci_high"], C_SLATE),
     ]
     yf = np.arange(len(f_specs))[::-1]
     ax1.axvline(1.0, color="#888888", linestyle="--", linewidth=0.8)
     for y, (_, est, lo, hi, col) in zip(yf, f_specs):
-        ax1.plot([lo, hi], [y, y], color=col, linewidth=1.3)
-        ax1.plot(est, y, "o", color=col, markersize=3.8, markeredgecolor="#111111", markeredgewidth=0.4)
-        ax1.text(28.0, y, f"{rhu(est, 2)} ({rhu(lo, 2)}–{rhu(hi, 2)})", va="center", ha="left", fontsize=5.35, color="#111111")
+        ax1.plot([lo, hi], [y, y], color=col, linewidth=1.25)
+        ax1.plot(est, y, "o", color=col, markersize=3.6, markeredgecolor="#111111", markeredgewidth=0.4)
+        ax1.text(39.0, y, f"{rhu(est, 2)} ({rhu(lo, 2)}–{rhu(hi, 2)})", va="center", ha="left", fontsize=5.15, color="#111111")
     ax1.set_xscale("log")
-    ax1.set_xlim(0.35, 24.0)
-    ax1.xaxis.set_major_locator(FixedLocator([0.5, 1, 2, 5, 10, 20]))
+    ax1.set_xlim(0.35, 34.0)
+    ax1.xaxis.set_major_locator(FixedLocator([0.5, 1, 2, 5, 10, 25]))
     ax1.xaxis.set_major_formatter(FuncFormatter(lambda x, pos: f"{x:g}"))
     ax1.xaxis.set_minor_locator(FixedLocator([]))
     ax1.set_yticks(yf)
-    ax1.set_yticklabels([x[0] for x in f_specs], fontsize=5.65)
+    ax1.set_yticklabels([x[0] for x in f_specs], fontsize=5.35)
     ax1.set_xlabel("Effect Ratio (95% CI, Log)")
-    ax1.set_title("A. All-64-PMA Sensitivity Forest", loc="left", pad=6, fontsize=6.95)
+    ax1.set_title("A. Recall Hazard Firewall Sensitivity", loc="left", pad=6, fontsize=6.9)
 
     # Panel B (Right): Descriptive MAUDE Density
     m_items = [
@@ -577,7 +655,7 @@ def make_supp_figures():
         ("PLS PD-L1 IHC (35/2)", 35 / 2, C_BLUE),
         ("OWD Somatic PCR (149/13)", 149 / 13, C_BLUE),
         ("All 14 Oncology CDx (247/47)", cal["maude_density_all14_vs_ivd"]["cdx_density"], C_AMBER),
-        ("3-Code NGS+PCR (163/31)", cal["maude_density_ngs3_vs_ivd"]["ngs3_density"], C_TEAL),
+        ("PQP+OWD NGS/PCR (163/31)", cal["maude_density_ngs3_vs_ivd"]["ngs3_density"], C_TEAL),
         ("MVC HER2 IHC (21/8)", 21 / 8, C_SLATE),  # exact 2.625 -> 2.63!
         ("NYQ HER2 ISH (9/5)", 9 / 5, C_SLATE),
         ("PQP NGS CDx (14/18)", cal["maude_density_pqp_vs_ivd"]["pqp_density"], C_VERM),
@@ -608,4 +686,4 @@ if __name__ == "__main__":
     make_figure_2()
     make_figure_3()
     make_supp_figures()
-    print("[DONE] All final Publication figures rendered cleanly.")
+    print("[DONE] All JAMA Network Open figures rendered cleanly.")

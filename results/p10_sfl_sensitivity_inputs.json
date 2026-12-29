@@ -1,0 +1,32 @@
+{
+  "product_code": "SFL",
+  "device_name": "Nucleic Acid Based Assay, Microsatellite Instability",
+  "device_class": "Class III",
+  "n_pmas_pre_cutoff": 3,
+  "sfl_active_py": 2.658453,
+  "n_recalls": 0,
+  "n_maude": 0,
+  "pmas": [
+    {
+      "pma_number": "P250005",
+      "decision_date": "2025-08-15",
+      "applicant": "Biocartis Us, Inc.",
+      "trade_name": "Idylla CDx MSI Test",
+      "active_py": 1.322382
+    },
+    {
+      "pma_number": "P240026",
+      "decision_date": "2025-11-05",
+      "applicant": "Promega Corporation",
+      "trade_name": "OncoMate® MSI Dx Analysis System",
+      "active_py": 1.097878
+    },
+    {
+      "pma_number": "P250046",
+      "decision_date": "2026-09-15",
+      "applicant": "Promega Corporation",
+      "trade_name": "OncoMate® MSI Dx Analysis System",
+      "active_py": 0.238193
+    }
+  ]
+}

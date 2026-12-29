@@ -1,7 +1,7 @@
 {
-  "article": "Article 56 (P10)",
-  "version": "v3.2.1",
-  "generated_at_utc": "2026-12-26T06:08:41Z",
+  "study": "FDA Oncology Companion Diagnostics Lifecycle Audit (1997-2026)",
+  "version": "1.1.0",
+  "generated_at_utc": "2026-12-29T01:08:10Z",
   "disjoint_14_codes": [
     "PQP",
     "OWD",
@@ -33,6 +33,38 @@
     "NQF",
     "PNK"
   ],
+  "sfl_sensitivity_code": {
+    "product_code": "SFL",
+    "device_name": "Nucleic Acid Based Assay, Microsatellite Instability",
+    "device_class": "Class III",
+    "n_pmas_pre_cutoff": 3,
+    "sfl_active_py": 2.658453,
+    "n_recalls": 0,
+    "n_maude": 0,
+    "pmas": [
+      {
+        "pma_number": "P250005",
+        "decision_date": "2025-08-15",
+        "applicant": "Biocartis Us, Inc.",
+        "trade_name": "Idylla CDx MSI Test",
+        "active_py": 1.322382
+      },
+      {
+        "pma_number": "P240026",
+        "decision_date": "2025-11-05",
+        "applicant": "Promega Corporation",
+        "trade_name": "OncoMate® MSI Dx Analysis System",
+        "active_py": 1.097878
+      },
+      {
+        "pma_number": "P250046",
+        "decision_date": "2026-09-15",
+        "applicant": "Promega Corporation",
+        "trade_name": "OncoMate® MSI Dx Analysis System",
+        "active_py": 0.238193
+      }
+    ]
+  },
   "headline_totals": {
     "n_codes": 14,
     "n_pma_codes": 13,
@@ -156,7 +188,23 @@
     },
     "delta_eval_to_tested_pp": -18.53,
     "delta_tested_to_itt_pp": -16.02,
-    "delta_eval_to_itt_pp": -34.55
+    "delta_eval_to_itt_pp": -34.55,
+    "delta_eval_to_tested_multinomial": {
+      "diff_pp": -18.53014825708493,
+      "delta_se": 2.62706443602233,
+      "ci_low_delta": -23.6791945516887,
+      "ci_high_delta": -13.381101962481164,
+      "ci_low_boot": -23.9140386,
+      "ci_high_boot": -13.56321839
+    },
+    "delta_eval_to_itt_multinomial": {
+      "diff_pp": -34.54999265893407,
+      "delta_se": 2.924957163573449,
+      "ci_low_delta": -40.282908699538034,
+      "ci_high_delta": -28.817076618330113,
+      "ci_low_boot": -40.48448648,
+      "ci_high_boot": -28.9660765
+    }
   },
   "algorithmic_rule_specifications": {
     "recall_engine_a": {
@@ -929,7 +977,9 @@
   ],
   "tier1_concordance_glmm": {
     "n_total_strata": 43,
+    "n_total_studies": 19,
     "n_genomic_strata": 40,
+    "n_genomic_studies": 17,
     "n_strata_with_npa": 40,
     "exploratory_plasma_vs_tissue_ppa": {
       "log_or": -1.61462071,
@@ -942,20 +992,83 @@
       "tissue_pred_pct": 95.06601471,
       "plasma_pred_pct": 79.3114778,
       "delta_ppa_pp": -15.7545369,
+      "tau2_study": 0.18362367,
+      "tau2_stratum": 1.01421233,
+      "tau2_total": 1.197836,
+      "i2_higgins_logit_pct": 93.08854265,
+      "icc_latent_pct": 26.69151012,
+      "tissue_pi_low_pct": 67.3142146,
+      "tissue_pi_high_pct": 99.44831597,
+      "plasma_pi_low_pct": 29.01340738,
+      "plasma_pi_high_pct": 97.29419685,
+      "loso_n_studies": 17,
+      "loso_or_min": 0.14084777,
+      "loso_or_max": 0.28785466,
+      "loso_or_min_study": "PMC7518588",
+      "loso_or_max_study": "PMC11736281",
+      "loso_p_max": 0.00241154,
       "singular": false,
       "converged": true
     },
-    "study_level_aggregated_sensitivity": {
-      "n_study_matrix_units": 18,
-      "n_unique_genomic_studies": 17,
-      "tissue_pred_pct": 94.37415017,
-      "plasma_pred_pct": 76.62328936,
-      "or": 0.19539456,
-      "ci_low": 0.10292981,
-      "ci_high": 0.37092302,
-      "p": 5.95553277e-07,
+    "clinical_bridging_independent_study_level": {
+      "n_study_matrix_units": 16,
+      "n_unique_studies": 15,
+      "n_tissue_units": 7,
+      "n_plasma_units": 9,
+      "tissue_tp": 662,
+      "tissue_n": 700,
+      "plasma_tp": 1050,
+      "plasma_n": 1421,
+      "tissue_pred_pct": 95.39779588,
+      "plasma_pred_pct": 73.41426485,
+      "tissue_subgroup_glmm": {
+        "k": 7,
+        "n_succ": 662,
+        "n_tot": 700,
+        "raw_pct": 94.57142857,
+        "logit_est": 3.12196434,
+        "logit_se": 0.40437792,
+        "pooled_pct": 95.77897152,
+        "ci_low_pct": 91.1281516,
+        "ci_high_pct": 98.04405809,
+        "singular": false,
+        "converged": true,
+        "method": "lme4_glmer_logit_single_re"
+      },
+      "plasma_subgroup_glmm": {
+        "k": 9,
+        "n_succ": 1050,
+        "n_tot": 1421,
+        "raw_pct": 73.89162562,
+        "logit_est": 1.01315333,
+        "logit_se": 0.193524,
+        "pooled_pct": 73.3636808,
+        "ci_low_pct": 65.33610873,
+        "ci_high_pct": 80.09847357,
+        "singular": false,
+        "converged": true,
+        "method": "lme4_glmer_logit_single_re"
+      },
+      "or": 0.1332169,
+      "ci_low": 0.06365097,
+      "ci_high": 0.27881338,
+      "p": 8.82148055e-08,
       "singular": false,
       "converged": true
+    },
+    "clinical_bridging_nonoverlapping_cohorts": {
+      "n_cohorts": 23,
+      "n_unique_studies": 15,
+      "tissue_tp": 904,
+      "tissue_n": 962,
+      "plasma_tp": 1134,
+      "plasma_n": 1507,
+      "tissue_pred_pct": 95.45467963,
+      "plasma_pred_pct": 77.47068237,
+      "or": 0.16374069,
+      "ci_low": 0.07069774,
+      "ci_high": 0.37923438,
+      "p": 2.413e-05
     },
     "exploratory_plasma_vs_tissue_npa": {
       "log_or": 0.34012915,
@@ -965,7 +1078,7 @@
       "converged": true
     },
     "variant_complexity_glmm": {
-      "vc_fCNV_Amplification": {
+      "vc_fCNV_Copy_Number_Alteration": {
         "log_or": -1.42783589,
         "se": 0.86277306,
         "or": 0.23982737,
@@ -1341,7 +1454,7 @@
           "method": "exact_binomial_k_lt_3"
         }
       },
-      "CNV_Amplification": {
+      "CNV_Copy_Number_Alteration": {
         "ppa": {
           "k": 2,
           "n_succ": 51,
@@ -1671,6 +1784,9 @@
       "n_pmas_pqp": 17,
       "n_pmas_nonpqp": 47,
       "n_pmas_withdrawn_apwd": 13,
+      "n_pqp_with_any_recall": 5,
+      "n_nonpqp_with_any_recall": 14,
+      "n_canonical_applicants": 21,
       "active_pma_years_total": 580.859685,
       "active_pma_years_pqp": 76.887064,
       "active_pma_years_nonpqp": 503.972621,
@@ -1679,8 +1795,8 @@
       "admin_pma_years_nonpqp": 593.462012,
       "post_withdrawal_years_excluded": 95.720739,
       "linked_unique_pma_events_total": 32,
-      "linked_recall_pma_records_total": 42,
-      "linked_us_ivd_records_total": 39,
+      "linked_recall_pma_links_total": 42,
+      "linked_us_ivd_links_total": 39,
       "overall_active_unique_rate_per_100py": {
         "est": 5.50907574,
         "ci_low": 3.76820373,
@@ -1783,17 +1899,222 @@
         "ci_high": 12.63073204,
         "p": 2.14776557e-06
       },
+      "exact_poisson_irr_unique_29_fda_events": {
+        "pqp_events": 14,
+        "pqp_py": 76.887064,
+        "nonpqp_events": 15,
+        "nonpqp_py": 503.972621,
+        "pqp_rate_per_100py": 18.20852465,
+        "nonpqp_rate_per_100py": 2.97635216,
+        "irr": 6.11773193,
+        "ci_low": 2.73597303,
+        "ci_high": 13.59410561,
+        "p": 5.49367551e-06
+      },
+      "exact_poisson_irr_15code_67pma_incl_sfl": {
+        "pqp_events": 16,
+        "pqp_py": 76.887064,
+        "nonpqp_events": 16,
+        "nonpqp_py": 506.631074,
+        "pqp_rate_per_100py": 20.80974246,
+        "nonpqp_rate_per_100py": 3.15811659,
+        "irr": 6.58928886,
+        "ci_low": 3.08483632,
+        "ci_high": 14.07488863,
+        "p": 6.01928927e-07
+      },
+      "product_58_dedup": {
+        "n_products": 58,
+        "n_pqp_products": 15,
+        "n_nonpqp_products": 43,
+        "exact_poisson": {
+          "pqp_events": 16,
+          "pqp_py": 64.668036,
+          "nonpqp_events": 15,
+          "nonpqp_py": 465.190965,
+          "pqp_rate_per_100py": 24.74174413,
+          "nonpqp_rate_per_100py": 3.22448223,
+          "irr": 7.67309055,
+          "ci_low": 3.55279757,
+          "ci_high": 16.66197801,
+          "p": 1.17573709e-07
+        },
+        "product_clustered_robust": {
+          "irr": 7.67309055,
+          "ci_low_robust": 2.58801089,
+          "ci_high_robust": 22.749641,
+          "p_robust": 0.00023799,
+          "n_clusters": 58
+        },
+        "applicant_clustered_robust": {
+          "irr": 7.67309055,
+          "ci_low_robust": 3.03110613,
+          "ci_high_robust": 19.4240373,
+          "p_robust": 1.707e-05,
+          "n_clusters": 21
+        },
+        "ag_unadjusted": {
+          "is_pqp": {
+            "hr": 6.08255604,
+            "ci_low": 1.83267065,
+            "ci_high": 20.18774511,
+            "p": 0.00318118
+          }
+        },
+        "ag_td_adjusted_product_cluster": {
+          "is_pqp": {
+            "hr": 3.0711152,
+            "ci_low": 1.49733208,
+            "ci_high": 6.29903595,
+            "p": 0.0022032
+          },
+          "td_supp_per10": {
+            "hr": 1.84045675,
+            "ci_low": 1.18693529,
+            "ci_high": 2.85380433,
+            "p": 0.00641625
+          }
+        },
+        "ag_td_adjusted_applicant_cluster": {
+          "is_pqp": {
+            "hr": 3.0711152,
+            "ci_low": 1.37126362,
+            "ci_high": 6.87814397,
+            "p": 0.00638273
+          },
+          "td_supp_per10": {
+            "hr": 1.84045675,
+            "ci_low": 1.05699424,
+            "ci_high": 3.2046353,
+            "p": 0.03109482
+          }
+        }
+      },
+      "contemporaneous_2017_2026": {
+        "pqp_events": 16,
+        "pqp_py": 76.851472,
+        "nonpqp_events": 8,
+        "nonpqp_py": 348.147839,
+        "pqp_rate_per_100py": 20.81938001,
+        "nonpqp_rate_per_100py": 2.29787438,
+        "irr": 9.0602777,
+        "ci_low": 3.65854196,
+        "ci_high": 24.45305119,
+        "p": 2.17002743e-07,
+        "ci_low_robust": 2.63829954,
+        "ci_high_robust": 31.11421985,
+        "p_robust": 0.00046319
+      },
+      "loo_primary_irr_excl_p170019": {
+        "pqp_events": 7,
+        "pqp_py": 67.857632,
+        "nonpqp_events": 16,
+        "nonpqp_py": 503.972621,
+        "pqp_rate_per_100py": 10.31571511,
+        "nonpqp_rate_per_100py": 3.17477564,
+        "irr": 3.24927374,
+        "ci_low": 1.1304524,
+        "ci_high": 8.3478973,
+        "p": 0.01445917,
+        "ci_low_robust": 1.16021668,
+        "ci_high_robust": 9.09983455,
+        "p_robust": 0.02490753,
+        "ci_low_app_robust": 1.25870481,
+        "ci_high_app_robust": 8.38781239,
+        "p_app_robust": 0.0148702
+      },
+      "loo_primary_irr_excl_p160045": {
+        "pqp_events": 13,
+        "pqp_py": 67.416838,
+        "nonpqp_events": 16,
+        "nonpqp_py": 503.972621,
+        "pqp_rate_per_100py": 19.28301651,
+        "nonpqp_rate_per_100py": 3.17477564,
+        "irr": 6.07382023,
+        "ci_low": 2.6877061,
+        "ci_high": 13.46781929,
+        "p": 9.19410878e-06,
+        "ci_low_robust": 1.61567146,
+        "ci_high_robust": 22.83341213,
+        "p_robust": 0.00758337,
+        "ci_low_app_robust": 2.36914633,
+        "ci_high_app_robust": 15.57155492,
+        "p_app_robust": 0.00017287
+      },
+      "loo_primary_irr_excl_both": {
+        "pqp_events": 4,
+        "pqp_py": 58.387406,
+        "nonpqp_events": 16,
+        "nonpqp_py": 503.972621,
+        "pqp_rate_per_100py": 6.85079245,
+        "nonpqp_rate_per_100py": 3.17477564,
+        "irr": 2.15788239,
+        "ci_low": 0.52497925,
+        "ci_high": 6.68927999,
+        "p": 0.14700725,
+        "ci_low_robust": 0.62397189,
+        "ci_high_robust": 7.46260608,
+        "p_robust": 0.22438294,
+        "ci_low_app_robust": 0.84207787,
+        "ci_high_app_robust": 5.5297219,
+        "p_app_robust": 0.10915764
+      },
+      "negative_control_non_fda_sw_irr": {
+        "pqp_events": 10,
+        "pqp_py": 76.887064,
+        "nonpqp_events": 16,
+        "nonpqp_py": 503.972621,
+        "pqp_rate_per_100py": 13.00608903,
+        "nonpqp_rate_per_100py": 3.17477564,
+        "irr": 4.09669549,
+        "ci_low": 1.66189261,
+        "ci_high": 9.60153824,
+        "p": 0.00115085
+      },
+      "negative_control_non_strict_sw_irr": {
+        "pqp_events": 7,
+        "pqp_py": 76.887064,
+        "nonpqp_events": 16,
+        "nonpqp_py": 503.972621,
+        "pqp_rate_per_100py": 9.10426232,
+        "nonpqp_rate_per_100py": 3.17477564,
+        "irr": 2.86768684,
+        "ci_low": 0.99769479,
+        "ci_high": 7.3675403,
+        "p": 0.0252512
+      },
+      "negative_control_non_classa_sw_irr": {
+        "pqp_events": 4,
+        "pqp_py": 76.887064,
+        "nonpqp_events": 16,
+        "nonpqp_py": 503.972621,
+        "pqp_rate_per_100py": 5.20243561,
+        "nonpqp_rate_per_100py": 3.17477564,
+        "irr": 1.63867819,
+        "ci_low": 0.39866494,
+        "ci_high": 5.07978438,
+        "p": 0.3266744
+      },
       "pma_clustered_robust_irr_unique_events": {
         "irr": 6.55471278,
         "ci_low_robust": 2.14417438,
         "ci_high_robust": 20.03767047,
-        "p_robust": 0.00097414
+        "p_robust": 0.00097414,
+        "n_clusters": 64
+      },
+      "applicant_clustered_robust_irr_unique_events": {
+        "irr": 6.55471278,
+        "ci_low_robust": 2.9499135,
+        "ci_high_robust": 14.56458288,
+        "p_robust": 3.91897007e-06,
+        "n_clusters": 21
       },
       "pma_clustered_robust_irr_linked_records": {
         "irr": 5.41476273,
         "ci_low_robust": 1.83175025,
         "ci_high_robust": 16.00636083,
-        "p_robust": 0.002254
+        "p_robust": 0.002254,
+        "n_clusters": 64
       },
       "ag_all64_unadjusted": {
         "is_pqp": {
@@ -1815,6 +2136,20 @@
           "ci_low": 1.15684672,
           "ci_high": 2.87047511,
           "p": 0.00964181
+        }
+      },
+      "ag_all64_td_adjusted_applicant_cluster": {
+        "is_pqp": {
+          "hr": 2.90059489,
+          "ci_low": 1.37679388,
+          "ci_high": 6.11090071,
+          "p": 0.00509428
+        },
+        "td_supp_per10": {
+          "hr": 1.82227871,
+          "ci_low": 1.15583296,
+          "ci_high": 2.87299274,
+          "p": 0.00978225
         }
       },
       "ag_all64_attained_age": {
@@ -1859,7 +2194,15 @@
           "p": 0.00023367
         }
       },
-      "first_recall_all64_cox": {
+      "first_recall_all64_cox_delayed_entry": {
+        "is_pqp": {
+          "hr": 1.94671669,
+          "ci_low": 0.67460838,
+          "ci_high": 5.61763834,
+          "p": 0.21795419
+        }
+      },
+      "first_recall_all64_cox_cohort_entry": {
         "is_pqp": {
           "hr": 1.92873237,
           "ci_low": 0.67920418,
@@ -1868,6 +2211,30 @@
         }
       },
       "first_recall_all64_logrank_p": 0.2080332,
+      "first_recall_post2003_60pma_cox": {
+        "is_pqp": {
+          "hr": 1.94719262,
+          "ci_low": 0.6721157,
+          "ci_high": 5.64122976,
+          "p": 0.2194972
+        }
+      },
+      "fine_gray_post2003_60pma_cause1": {
+        "ok": true,
+        "converged": true,
+        "shr": 2.01951174,
+        "ci_low": 0.62190154,
+        "ci_high": 6.5579957,
+        "p": 0.24
+      },
+      "fine_gray_post2003_60pma_cause2": {
+        "ok": true,
+        "converged": true,
+        "shr": 1.08086948,
+        "ci_low": 0.12570456,
+        "ci_high": 9.29384609,
+        "p": 0.94
+      },
       "fine_gray_all64_gray_cause1_p": 0.19076849,
       "fine_gray_all64_gray_cause2_p": 0.95267078,
       "fine_gray_all64_cause1_bioinf_analytical": {
@@ -1900,7 +2267,26 @@
         "nonpqp_median_days": 49,
         "nonpqp_iqr_low": 34,
         "nonpqp_iqr_high": 94,
-        "wilcox_p": 0.47528561
+        "wilcox_p": 0.47528561,
+        "n_missing_events": 12,
+        "missing_pqp_n": 4,
+        "missing_nonpqp_n": 8,
+        "missingness_pqp_vs_nonpqp_p": 0.72102336,
+        "lower_bound_all35_median": 33,
+        "lower_bound_all35_iqr": [
+          0,
+          68
+        ],
+        "upper_bound_all35_median": 180,
+        "upper_bound_all35_iqr": [
+          43.5,
+          2058
+        ],
+        "enforcement_fallback_all35_median": 58,
+        "enforcement_fallback_all35_iqr": [
+          36.5,
+          115.5
+        ]
       }
     },
     "recall_taxonomy_counts_47": {
@@ -1988,7 +2374,26 @@
         "nonpqp_median_days": 49,
         "nonpqp_iqr_low": 34,
         "nonpqp_iqr_high": 94,
-        "wilcox_p": 0.47528561
+        "wilcox_p": 0.47528561,
+        "n_missing_events": 12,
+        "missing_pqp_n": 4,
+        "missing_nonpqp_n": 8,
+        "missingness_pqp_vs_nonpqp_p": 0.72102336,
+        "lower_bound_all35_median": 33,
+        "lower_bound_all35_iqr": [
+          0,
+          68
+        ],
+        "upper_bound_all35_median": 180,
+        "upper_bound_all35_iqr": [
+          43.5,
+          2058
+        ],
+        "enforcement_fallback_all35_median": 58,
+        "enforcement_fallback_all35_iqr": [
+          36.5,
+          115.5
+        ]
       },
       "top_delayed_recalls": [
         {
@@ -2103,22 +2508,28 @@
           "assay": "Roche cobas EGFR Mutation Test v2 (False Exon 20 Insertion)",
           "fda_event_id": "88607",
           "fda_init_date": "2021-09-03",
-          "fda_post_date": "2021-10-08",
+          "fda_post_date": null,
+          "fda_enforcement_report_date": "2021-10-20",
           "uk_mhra_ref": "2021/008/025/291/003",
           "uk_mhra_date": "2021-09-06",
           "hc_date": "2021-11-26",
           "uk_minus_fda_init_days": 3,
-          "hc_minus_fda_init_days": 84
+          "hc_minus_fda_init_days": 84,
+          "uk_minus_fda_enforcement_report_days": -44,
+          "hc_minus_fda_enforcement_report_days": 37
         },
         {
           "assay": "Roche VENTANA PD-L1 (SP142) Assay (Unacceptable Light Staining / FN)",
           "fda_event_id": "91199",
           "fda_init_date": "2022-11-18",
           "fda_post_date": "2023-01-06",
+          "fda_enforcement_report_date": "2023-01-18",
           "uk_mhra_ref": "2022/010/031/599/011",
           "uk_mhra_date": "2022-11-21",
           "hc_date": "2022-12-14",
           "fda_internal_post_lag_days": 49,
+          "uk_minus_fda_init_days": 3,
+          "hc_minus_fda_init_days": 26,
           "uk_minus_fda_post_days": -46,
           "hc_minus_fda_post_days": -23
         }
@@ -2161,6 +2572,20 @@
         "non_u_n": 21,
         "p": 0.00616698
       },
+      "fisher_pqp_strict_software_vs_nonngs_oncology47": {
+        "pqp_strict": 8,
+        "pqp_n": 18,
+        "non_strict": 0,
+        "non_n": 29,
+        "p": 0.00013915
+      },
+      "fisher_pqp_strict_software_vs_nonngs_unique35": {
+        "pqp_u_strict": 7,
+        "pqp_u_n": 14,
+        "non_u_strict": 0,
+        "non_u_n": 21,
+        "p": 0.00051037
+      },
       "fisher_pqp_bioinf_vs_nonngs_oncology47": {
         "pqp_bio": 11,
         "pqp_n": 18,
@@ -2175,34 +2600,58 @@
         "non_u_n": 21,
         "p": 5.45268163e-06
       },
+      "maude_internal_pqp_vs_nonpqp_raw": {
+        "pqp_mdrs": 14,
+        "pqp_recalls": 18,
+        "pqp_density": 0.77777778,
+        "nonpqp_mdrs": 233,
+        "nonpqp_recalls": 29,
+        "nonpqp_density": 8.03448276,
+        "rate_ratio": 0.09680496,
+        "ci_low": 0.05210958,
+        "ci_high": 0.16572917,
+        "p": 6.80154429e-33
+      },
+      "maude_internal_pqp_vs_nonpqp_excl_noise": {
+        "pqp_mdrs": 11,
+        "pqp_recalls": 18,
+        "pqp_density": 0.61111111,
+        "nonpqp_mdrs": 233,
+        "nonpqp_recalls": 29,
+        "nonpqp_density": 8.03448276,
+        "rate_ratio": 0.07606104,
+        "ci_low": 0.03744953,
+        "ci_high": 0.13863393,
+        "p": 2.69776367e-35
+      },
+      "maude_internal_pqp_clean_vs_active_nonpqp": {
+        "pqp_mdrs": 11,
+        "pqp_recalls": 18,
+        "pqp_density": 0.61111111,
+        "nonpqp_mdrs": 214,
+        "nonpqp_recalls": 29,
+        "nonpqp_density": 7.37931034,
+        "rate_ratio": 0.08281412,
+        "ci_low": 0.04072531,
+        "ci_high": 0.15118852,
+        "p": 1.05168195e-31
+      },
       "maude_density_all14_vs_ivd": {
         "cdx_density": 5.25531915,
         "ivd_density": 759.60530655,
-        "fold_deficit": 144.540281,
-        "rate_ratio": 0.00691849,
-        "ci_low": 0.0060825,
-        "ci_high": 0.00783728,
-        "p": 1e-323
+        "fold_deficit": 144.540281
       },
       "maude_density_pqp_vs_ivd": {
         "pqp_density": 0.77777778,
         "ivd_density": 759.60530655,
-        "fold_deficit": 976.63539414,
-        "rate_ratio": 0.00102392,
-        "ci_low": 0.00055979,
-        "ci_high": 0.00171797,
-        "p": 1e-323
+        "fold_deficit": 976.63539414
       },
       "maude_density_ngs3_vs_ivd": {
         "ngs3_maude": 163,
         "ngs3_recalls": 31,
         "ngs3_density": 5.25806452,
         "ivd_density": 759.60530655,
-        "fold_deficit": 144.4648129,
-        "rate_ratio": 0.0069221,
-        "ci_low": 0.00590021,
-        "ci_high": 0.00807013,
-        "p": 1e-323
+        "fold_deficit": 144.4648129
       },
       "garwood_cdx_all14_density": {
         "est": 5.25531915,
@@ -2298,8 +2747,8 @@
     }
   },
   "python_r_parity_verification": {
-    "checks_passed": 27,
-    "checks_total": 27,
+    "checks_passed": 39,
+    "checks_total": 39,
     "max_abs_diff": 4.90625411131429e-09,
     "details": [
       {
@@ -2325,6 +2774,18 @@
         "python": 86.95216014833959,
         "r": 86.95216015,
         "abs_diff": 1.6604104757789173e-09
+      },
+      {
+        "metric": "profound_delta_eval_to_tested_ci_low",
+        "python": -23.6791945516887,
+        "r": -23.67919455,
+        "abs_diff": 1.6887007348032057e-09
+      },
+      {
+        "metric": "profound_delta_eval_to_itt_ci_low",
+        "python": -40.282908699538034,
+        "r": -40.2829087,
+        "abs_diff": 4.6196646508178674e-10
       },
       {
         "metric": "kappa_recall47_algorithmic_rules",
@@ -2393,6 +2854,48 @@
         "abs_diff": 4.759734828496676e-09
       },
       {
+        "metric": "irr_product_58_dedup",
+        "python": 7.673090551257811,
+        "r": 7.67309055,
+        "abs_diff": 1.2578107444483067e-09
+      },
+      {
+        "metric": "irr_product_58_dedup_p",
+        "python": 1.1757370874730982e-07,
+        "r": 1.17573709e-07,
+        "abs_diff": 2.526901775473531e-16
+      },
+      {
+        "metric": "irr_unique_29_fda_events",
+        "python": 6.117731927787834,
+        "r": 6.11773193,
+        "abs_diff": 2.212165561843449e-09
+      },
+      {
+        "metric": "irr_contemp_2017_2026",
+        "python": 9.060277700341253,
+        "r": 9.0602777,
+        "abs_diff": 3.412523597035033e-10
+      },
+      {
+        "metric": "irr_loo_excl_p170019",
+        "python": 3.2492737395772964,
+        "r": 3.24927374,
+        "abs_diff": 4.22703649860523e-10
+      },
+      {
+        "metric": "irr_15code_67pma_incl_sfl",
+        "python": 6.589288856185221,
+        "r": 6.58928886,
+        "abs_diff": 3.8147787151388e-09
+      },
+      {
+        "metric": "irr_neg_control_non_strict_sw",
+        "python": 2.8676868411505474,
+        "r": 2.86768684,
+        "abs_diff": 1.150547213057962e-09
+      },
+      {
         "metric": "fisher_pqp_sw_vs_ivd_p",
         "python": 0.06217786699363541,
         "r": 0.06217787,
@@ -2417,6 +2920,18 @@
         "abs_diff": 2.9222011399196446e-09
       },
       {
+        "metric": "fisher_pqp_strict_sw_47_p",
+        "python": 0.00013915394193418735,
+        "r": 0.00013915,
+        "abs_diff": 3.941934187352619e-09
+      },
+      {
+        "metric": "fisher_pqp_strict_sw_35_p",
+        "python": 0.0005103710004580251,
+        "r": 0.00051037,
+        "abs_diff": 1.0004580251266396e-09
+      },
+      {
         "metric": "fisher_pqp_bioinf_vs_nonngs_47_p",
         "python": 1.8271663236790108e-06,
         "r": 1.82716632e-06,
@@ -2427,6 +2942,12 @@
         "python": 5.452681628825056e-06,
         "r": 5.45268163e-06,
         "abs_diff": 1.1749439650919104e-15
+      },
+      {
+        "metric": "maude_internal_pqp_clean_vs_nonpqp_rr",
+        "python": 0.07606103958035289,
+        "r": 0.07606104,
+        "abs_diff": 4.196471087292153e-10
       },
       {
         "metric": "garwood_all14_density_ci_low",
@@ -2479,15 +3000,15 @@
       "spec": 2,
       "domain": "Matched Bridging Anchor",
       "name": "FDA P200016 PROfound Table 23: Tested PPA incl. 42 test failures (111/181)",
-      "estimate": "61.3% (53.8%–68.5%)",
+      "estimate": "61.3% (53.8%–68.5%); Δ −18.5 pp (95% CI, −23.7 to −13.4 pp)",
       "p": null,
       "direction": "Δ −18.5 pp"
     },
     {
       "spec": 3,
       "domain": "Matched Bridging Anchor",
-      "name": "FDA P200016 PROfound Table 23: ITT Tissue-Positive Yield (111/245)",
-      "estimate": "45.3% (39.0%–51.8%)",
+      "name": "FDA P200016 PROfound Table 23: ITT Tissue-Positive Yield (111/245; exact unrounded 111/139−111/245=34.549993%, rounds to −34.5 pp)",
+      "estimate": "45.3% (39.0%–51.8%); Δ −34.5 pp (95% CI, −40.3 to −28.8 pp)",
       "p": null,
       "direction": "Δ −34.5 pp"
     },
@@ -2510,18 +3031,18 @@
     {
       "spec": 6,
       "domain": "Exploratory Cross-Study GLMM",
-      "name": "Exploratory GLMM: Plasma ctDNA vs FFPE Tissue PPA (40 unmatched genomic strata across 17 studies; study-aggregated sensitivity n=18 units)",
-      "estimate": "Meta-reg OR 0.20 (79.3% vs 95.1%); study-level OR 0.20 (76.6% vs 94.4%)",
+      "name": "Exploratory GLMM: Plasma ctDNA vs FFPE Tissue PPA (40 unmatched genomic strata across 17 studies; τ²=1.20, I²=93.1%; LOSO OR 0.14–0.29)",
+      "estimate": "OR 0.20 (79.3% [95% PI 29.0%–97.3%] vs 95.1% [95% PI 67.3%–99.4%])",
       "p": 0.00044478,
       "direction": "Exploratory"
     },
     {
       "spec": 7,
       "domain": "Exploratory Cross-Study GLMM",
-      "name": "Exploratory Clinical Bridging Subset Only (excl. Analytical Platform-Wide)",
-      "estimate": "Plasma 74.6% vs Tissue 94.1% (OR 0.18)",
-      "p": 1.1205559381938961e-44,
-      "direction": "Exploratory"
+      "name": "Independent Patient-Level Clinical Bridging GLMM (1 primary reference per study × matrix; n=16 units across 15 studies; zero variant-locus or dual-ref rows; all 23 non-overlapping cohorts OR 0.16)",
+      "estimate": "Plasma 73.4% vs Tissue 95.4% (OR 0.13 [0.06–0.28]); crude 26-stratum subset 74.6% vs 94.1% (OR 0.18)",
+      "p": 8.82148055e-08,
+      "direction": "Consistent"
     },
     {
       "spec": 8,
@@ -2535,97 +3056,113 @@
       "spec": 9,
       "domain": "All-64-PMA Active Recall Incidence",
       "name": "PRIMARY Withdrawal-Censored Exact Poisson IRR: PQP (16/76.89 py) vs 47 Non-PQP PMAs (16/503.97 py) Unique PMA-Event Pairs (32 pairs from 29 FDA events)",
-      "estimate": "IRR 6.55 (exact 3.07–14.00; cluster-robust 2.14–20.04)",
+      "estimate": "IRR 6.55 (exact 3.07–14.00; PMA-robust 2.14–20.04)",
       "p": 6.409341664602283e-07,
       "direction": "Primary"
     },
     {
       "spec": 10,
+      "domain": "Commercial-Product Dedup Firewall",
+      "name": "N=58 Deduplicated Commercial Products (merging F1LCDx 3 PMAs, PD-L1 28-8, SP142, cobas EGFR v2, therascreen PIK3CA; union exposure 64.67 vs 465.19 product-years)",
+      "estimate": "IRR 7.67 (24.74 vs 3.22/100 py; exact 3.55–16.66; product-robust 2.59–22.75)",
+      "p": 1.17573709e-07,
+      "direction": "Strengthened"
+    },
+    {
+      "spec": 11,
+      "domain": "Event- & Firm-Cluster Firewalls",
+      "name": "Unique Linked FDA Events (14 PQP vs 15 Non-PQP = 29 events) & Applicant-Clustered Robust SE (21 canonical manufacturers across 64 PMAs)",
+      "estimate": "29-event IRR 6.12 (2.74–13.59); Applicant-clustered IRR 6.55 (2.95–14.56); AG PQP aHR 2.90",
+      "p": 3.91897007e-06,
+      "direction": "Consistent"
+    },
+    {
+      "spec": 12,
+      "domain": "Contemporaneous Window Firewall",
+      "name": "Contemporaneous 2017–2026 Calendar Window IRR (64 PMAs active 2017–2026: PQP 16/76.85 py vs Non-PQP 8/348.15 py)",
+      "estimate": "IRR 9.06 (20.82 vs 2.30/100 py; exact 3.66–24.45; robust 2.64–31.11)",
+      "p": 2.17002743e-07,
+      "direction": "Strengthened"
+    },
+    {
+      "spec": 13,
+      "domain": "Leave-One-PMA-Out Primary IRRs",
+      "name": "Primary Recall Incidence IRR Excluding Flagships (excl. P170019 [7 PQP pairs left], excl. P160045 [13 pairs], and excl. both [4 pairs])",
+      "estimate": "Excl. P170019: IRR 3.25 (exact 1.13–8.35, P = .01; PMA-robust 1.16–9.10, P = .02; applicant-robust 1.26–8.39, P = .01); Excl. P160045: IRR 6.07 (exact 2.69–13.47, P < .001; PMA-robust 1.62–22.83, P = .008; applicant-robust 2.37–15.57, P < .001); Excl. both: IRR 2.16 (exact 0.52–6.69, P = .15; PMA-robust 0.62–7.46, P = .22; applicant-robust 0.84–5.53, P = .11)",
+      "p": 0.01445917,
+      "direction": "Persists Excl. F1CDx"
+    },
+    {
+      "spec": 14,
       "domain": "All-64-PMA Active Recall Incidence",
-      "name": "Linked Recall-PMA Records IRR (19 vs 23 across 580.86 active py)",
+      "name": "Record–PMA Links IRR (19 vs 23 record–PMA links from 40 unique linked records [18 PQP vs 22 non-PQP], because events 99268 and 87047 linked to 2 PMAs each)",
       "estimate": "IRR 5.41 (2.79–10.39)",
       "p": 4.2442705336271306e-07,
       "direction": "Consistent"
     },
     {
-      "spec": 11,
-      "domain": "All-64-PMA Active Recall Incidence",
-      "name": "US-IVD-Only Linked Records Sensitivity (19 vs 20 excl. 3 ex-US/RUO records)",
-      "estimate": "IRR 6.23 (3.14–12.29)",
-      "p": 9.762471128057912e-08,
-      "direction": "Consistent"
-    },
-    {
-      "spec": 12,
-      "domain": "All-64-PMA Sensitivity",
-      "name": "Administrative Censoring Sensitivity (676.58 PMA-years without APWD withdrawal censoring)",
-      "estimate": "IRR 7.14 (3.34–15.25)",
-      "p": 2.2827261202539684e-07,
-      "direction": "Consistent"
-    },
-    {
-      "spec": 13,
-      "domain": "All-64-PMA Sensitivity",
-      "name": "Any-NGS Sensitivity Grouping P190014 (myChoice HRD NGS under PJG) with PQP",
-      "estimate": "IRR 5.91 (2.77–12.63)",
-      "p": 2.147765572780163e-06,
-      "direction": "Consistent"
-    },
-    {
-      "spec": 14,
-      "domain": "All-64-PMA Survival",
-      "name": "Andersen–Gill Unadjusted Recurrent Events (Exact Supplement-Date Split, Withdrawal-Censored)",
-      "estimate": "HR 5.34 (1.48–19.20)",
-      "p": 0.01040421,
-      "direction": "Consistent"
-    },
-    {
       "spec": 15,
-      "domain": "All-64-PMA Survival",
-      "name": "Andersen–Gill Supplement-Adjusted: PQP Platform Effect (and +10 Supps)",
-      "estimate": "PQP aHR 2.90 (P=0.007); +10 supps aHR 1.82 (P=0.010)",
-      "p": 0.0067159,
-      "direction": "Attenuates w/ Supps"
+      "domain": "All-64-PMA Sensitivity",
+      "name": "US-IVD-Only Record–PMA Links (19 vs 20 excl. 3 ex-US/RUO records), Administrative Censoring (676.58 py), Any-NGS (+P190014), & 15-Code/67-PMA SFL Sensitivity (+3 SFL PMAs, 0 recalls)",
+      "estimate": "US-IVD IRR 6.23; Admin IRR 7.14; Any-NGS IRR 5.91; 15-Code (+SFL) IRR 6.59 (3.08–14.07)",
+      "p": 6.01928927e-07,
+      "direction": "Consistent"
     },
     {
       "spec": 16,
       "domain": "All-64-PMA Survival",
-      "name": "Leave-One-PMA-Out Flagship Sensitivity (excl. P170019 F1CDx / excl. P160045 ODXTT)",
-      "estimate": "Excl. F1CDx +10 supps aHR 0.87 (P=0.509); Excl. ODXTT aHR 1.94 (P=0.000)",
+      "name": "Andersen–Gill Unadjusted & Supplement-Adjusted Recurrent Events (Exact Supplement-Date Split, Withdrawal-Censored; 64 PMAs & N=58 Products)",
+      "estimate": "64-PMA unadj HR 5.34; adj PQP aHR 2.90 (P=0.007), +10 supps aHR 1.82 (P=0.010); N=58 adj PQP aHR 3.07",
+      "p": 0.0067159,
+      "direction": "Consistent"
+    },
+    {
+      "spec": 17,
+      "domain": "All-64-PMA Survival",
+      "name": "Leave-One-PMA-Out Flagship Andersen–Gill Sensitivity (excl. P170019 F1CDx / excl. P160045 ODXTT)",
+      "estimate": "Excl. F1CDx +10 supps aHR 0.87 (P=0.509); Excl. ODXTT aHR 1.94 (P < .001)",
       "p": 0.5086348,
       "direction": "Flagship-Sensitive"
     },
     {
-      "spec": 17,
-      "domain": "All-64-PMA First-Recall & Competing Risks",
-      "name": "First-Recall Cox (Any Recall) and Fine–Gray Cause 1 (Bioinformatics/Analytical First Recall vs Cause 2 Reagent/Labeling)",
-      "estimate": "Cox HR 1.93 (0.68–5.48, P=0.22); Fine–Gray Cause 1 sHR 2.13 (0.66–6.83)",
-      "p": 0.21,
+      "spec": 18,
+      "domain": "First-Recall & Left-Truncation",
+      "name": "Delayed-Entry Left-Truncated First-Recall Cox (4 pre-2003 PMAs enter on Jan 1, 2003 at attained age), 60-PMA Post-2003 Cox & Fine–Gray Cause 1/2",
+      "estimate": "Delayed-entry Cox HR 1.95 (0.67–5.62, P=0.22); 60-PMA Cox HR 1.95 (P=0.22); 60-PMA Fine–Gray Cause 1 sHR 2.02 (P=0.24)",
+      "p": 0.21795419,
       "direction": "Inconclusive"
     },
     {
-      "spec": 18,
-      "domain": "Software Failure Calibration",
-      "name": "FDA Structured Software Root Cause: PQP (5/18 rec.; 5/14 ev.) vs Non-PQP CDx (0/29 rec.; 0/21 ev.) & Disjoint Non-PQP IVDs (818/6,653)",
-      "estimate": "27.8% rec. / 35.7% ev. vs 0% (both P=.006); vs 12.3% disjoint IVDs (OR 2.74, P=.06)",
-      "p": 0.00616698292220114,
-      "direction": "Consistent"
-    },
-    {
       "spec": 19,
-      "domain": "Software Failure Calibration",
-      "name": "Expanded Classifier A Reporting-Pipeline/Software Share: PQP (11/18 rec.; 10/14 ev.) vs Non-PQP (0/29 rec.; 0/21 ev.)",
-      "estimate": "Records: 11/18 (61.1%) vs 0/29 (P < .001); Unique events: 10/14 (71.4%) vs 0/21 (P < .001); 9/10 PQP events involve P170019",
-      "p": 5.452681628825056e-06,
-      "direction": "Consistent"
+      "domain": "Three-Tier Software Calibration",
+      "name": "Tier 1 FDA Structured Software (5/18 rec.; 5/14 ev.), Tier 2 Strict Verified Software Classifier S excl. 98625/83729/81614 (8/18 rec.; 7/14 ev.), & Tier 3 Expanded Classifier A (11/18 rec.; 10/14 ev.) vs Non-PQP (0%)",
+      "estimate": "FDA: 27.8% rec. / 35.7% ev. (P=.006; vs disjoint IVDs 12.3%, OR 2.74, P=.06); Strict S: 44.4% rec. / 50.0% ev. (P < .001); Expanded A: 61.1% rec. / 71.4% ev. (P < .001)",
+      "p": 0.0005103710004580251,
+      "direction": "Consistent Across Tiers"
     },
     {
       "spec": 20,
-      "domain": "Descriptive MAUDE Audit",
-      "name": "MAUDE/Recall Density (Descriptive, Unadjusted for Test Volume): All-14, PQP Raw vs Noise-Excluded, and 3-Code Subset vs Nationwide IVD",
-      "estimate": "All-14: 5.26 (excl. noise 5.19); PQP raw: 0.78 (excl. 3 noise: 0.61 [11/18]); 3-Code: 163/31=5.26 vs IVD 759.6",
-      "p": null,
-      "direction": "Descriptive"
+      "domain": "Non-Software Negative Control",
+      "name": "Non-Software Recall Negative Control IRR (excluding strict verified software events vs excluding Classifier A software events)",
+      "estimate": "Excl. Strict S: IRR 2.87 (1.00–7.37, P=0.025); Excl. Classifier A: IRR 1.64 (0.40–5.08, P=0.33)",
+      "p": 0.0252512,
+      "direction": "Attenuates Without SW"
+    },
+    {
+      "spec": 21,
+      "domain": "Missing Posting-Date Bounds",
+      "name": "Public FDA Posting-Lag Sensitivity Across All 35 Events (12 events from 2016–2022 missing openFDA posting date: PQP 28.6% vs non-PQP 38.1%, P=.72)",
+      "estimate": "Dated (n=23): 53.0 d; Lower bound (0 d): 33.0 d; Enforcement report fallback (n=35): 58.0 d; Upper bound (censored): 180.0 d",
+      "p": 0.72102336,
+      "direction": "Bounded"
+    },
+    {
+      "spec": 22,
+      "domain": "Internal & Descriptive MAUDE Audit",
+      "name": "Internal CDx PQP vs Non-PQP MAUDE Reports/Recall (unadjusted for national test volume) & Descriptive Nationwide IVD Context (759.6/recall)",
+      "estimate": "PQP 0.78 raw / 0.61 clean vs Non-PQP 8.03 (clean RR 0.08 [0.04–0.14], P < .001); All-14 5.26 raw / 5.19 clean; 2-Code PQP+OWD 163/31=5.26 (PZM: 0/0)",
+      "p": 2.69776367e-35,
+      "direction": "Descriptive / Internal"
     }
   ],
   "cms_g3_aggregate_reimbursement_footnote": "CMS Aggregate Pricing Context (Descriptive Footnote Only): Under Medicare National Coverage Determination (NCD) 90.2 and the CMS Clinical Laboratory Fee Schedule (CLFS) Advanced Diagnostic Laboratory Test (ADLT) schedule, national benchmark rates for FDA-authorized pan-cancer NGS companion diagnostics are $3,500.00 for tissue FoundationOne CDx (PLA code 0037U) and $3,500.00 for plasma FoundationOne Liquid CDx (PLA code 0239U), while other PLA codes follow MAC contractor/gapfill pricing. No individual-level cost-effectiveness or decision-curve modeling was performed."
